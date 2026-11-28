@@ -1,0 +1,43 @@
+"""Two-way sync between QED (solutions/ in this repo) and Prove2Me (the floration-s-qed-benchmark missions).
+Pull: every QED goal theorem Proved/Disproved on Prove2Me is written to data/p2m.json; update.py counts it as a solve.
+Push: every QED solution not yet on Prove2Me is submitted there (POST /verify) with a marker in its explanation, so it
+      is never re-submitted and never counted back as a Prove2Me solve. Needs P2M_API_KEY."""
+import glob,json,os,re,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import p2m_api as A
+MARK='Mirrored from QED: '
+props=[p for p in A.proposals() if re.match(r'QED-[A-Z]\d+:',p.get('name',''))]
+out={}; pushed=0
+for pr in props:
+    pid=pr['name'].split(':')[0]
+    if not pr.get('mission_id'): continue                  # not launched yet
+    det=A.get(f'/mission-proposals/{pr["id"]}')
+    goal=next((it for it in det.get('items',[]) if it.get('id')==det.get('main_item_id')),None)
+    tid=goal and goal.get('theorem_id')
+    if not tid: continue
+    st=A.get(f'/theorems/{tid}').get('status')
+    rec=dict(theorem_id=tid,mission_id=pr['mission_id'],status=st,url=f'https://prove2.me/missions/{pr["mission_id"]}')
+    subs=A.get(f'/theorems/{tid}/submissions?limit=200').get('submissions',[])
+    mirrored={s['explanation'][len(MARK):].split('\n')[0].strip() for s in subs if (s.get('explanation') or '').startswith(MARK)}
+    if st in ('Proved','Disproved'):
+        f=(A.get(f'/theorems/{tid}/submissions?first=true').get('submissions') or [None])[0]
+        if f and not (f.get('explanation') or '').startswith(MARK):     # a genuine Prove2Me solve
+            src=A.get(f'/submissions/{f["id"]}/solution').get('content','')
+            lines=len([l for l in re.sub(r'/-.*?-/','',src,flags=re.S).splitlines() if l.strip() and not l.strip().startswith('--') and not l.startswith('import ')])
+            rec['solve']=dict(user=f.get('username') or 'unknown',time=f.get('accepted_at') or f.get('created_at'),
+                              kind='disproof' if st=='Disproved' else 'proof',size=lines,submission_id=f['id'])
+    out[pid]=rec
+    # push QED solutions that Prove2Me doesn't have yet
+    for d in sorted(glob.glob(f'solutions/{pid}/*/')):
+        tag=d.rstrip('/').split('/',1)[1]                    # e.g. QED-M004/alice
+        if tag in mirrored: continue
+        meta=json.load(open(d+'meta.json')); files=sorted(glob.glob(d+'**/*.lean',recursive=True),key=lambda p:(p.endswith('/Solution.lean'),p))
+        body='\n\n'.join(re.sub(r'^import .*$','',open(p).read(),flags=re.M) for p in files)
+        code=f'import Mathlib\nimport Definitions.Def_QED_{pid.split("-")[1]}\n\n'+body
+        user=tag.split('/')[1]
+        expl=f'{MARK}{tag}\n\nThis {meta.get("kind","proof")} was submitted to the QED board by GitHub user `{user}` ({meta.get("model","")}) and verified there: https://github.com/floration/QED/tree/main/solutions/{tag}'
+        try:
+            r=A.post_file('/verify',dict(theorem_id=tid,proof_type='disprove' if meta.get('kind')=='disproof' else 'prove',explanation=expl),'solution.lean',code)
+            print('pushed',tag,r.get('submission_id'),r.get('status')); pushed+=1
+        except RuntimeError as e: print('push failed',tag,e)
+json.dump(out,open('data/p2m.json','w'),indent=1)
+print(len(out),'QED missions on Prove2Me;',sum('solve' in v for v in out.values()),'solved there;',pushed,'QED solutions pushed')
