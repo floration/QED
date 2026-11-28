@@ -9,6 +9,10 @@ for pr in A.proposals():
     m=re.match(r'(QED-[A-Z]\d+):',pr.get('name',''))
     if not m: continue
     det=A.get(f'/mission-proposals/{pr["id"]}')
+    if det.get('mission_id'):                              # keep the QED collection complete
+        try: A.post('/collections/floration-s-qed-benchmark/missions',{'mission_id':det['mission_id']}); print('added to collection',m.group(1))
+        except RuntimeError as e:
+            if '409' not in str(e): print('collection add failed',m.group(1),e)
     goal=next((it for it in det.get('items',[]) if it.get('id')==det.get('main_item_id')),None)
     tid=goal and goal.get('theorem_id')
     if not tid: continue                                   # not yet launched
