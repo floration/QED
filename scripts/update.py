@@ -12,6 +12,12 @@ for sol in glob.glob('solutions/*/*/Solution.lean'):
     m=json.load(open(d+'/meta.json'))
     total=sum(size(x) for x in glob.glob(d+'/**/*.lean',recursive=True))   # all files of a multi-file solution
     S.setdefault(pid,[]).append(dict(user=user,model=m['model'],kind=m['kind'],size=total,time=merged_time(sol)))
+# Solves made on Prove2Me count here too (data/p2m.json is written by p2m_sync.py in CI).
+try: P2M=json.load(open('data/p2m.json'))
+except Exception: P2M={}
+for pid,v in P2M.items():
+    if v.get('solve'):
+        x=v['solve']; S.setdefault(pid,[]).append(dict(user='p2m:'+x['user'],model='Prove2Me',kind=x['kind'],size=x['size'],time=x['time'],url=v['url']))
 out={}
 for pid,L in S.items():
     first=min(L,key=lambda x:x['time']); small=min(L,key=lambda x:(x['size'],x['time']))

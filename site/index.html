@@ -116,7 +116,8 @@ function draw(){
   sW.textContent=new Set(Object.values(C).flat().map(c=>c.user)).size;
   const tot=Math.max(1,n.g+n.y+n.r);if(unk){pG.style.width=pY.style.width='0%';pR.style.width='100%';}else{pG.style.width=100*n.g/tot+'%';pY.style.width=100*n.y/tot+'%';pR.style.width=100*n.r/tot+'%';}pT.textContent=`${P.filter(p=>p.set==='main').length} main · ${P.filter(p=>p.set==='extended').length} extended · ${P.filter(p=>p.set==='test').length} tests`;
 }
-const sol=e=>e?`<b>${e.size}</b> lines · <a href="https://github.com/${esc(e.user)}">@${esc(e.user)}</a> · ${esc(e.model)}<span class="mut"> · ${esc((e.time||'').slice(0,10))}</span>`:'<span class="mut">none yet</span>';
+const who=u=>u.startsWith('p2m:')?`<a href="https://prove2.me/users/${esc(u.slice(4))}">${esc(u.slice(4))} (Prove2Me)</a>`:`<a href="https://github.com/${esc(u)}">@${esc(u)}</a>`;
+const sol=e=>e?`<b>${e.size}</b> lines · ${who(e.user)} · ${esc(e.model)}<span class="mut"> · ${esc((e.time||'').slice(0,10))}</span>`:'<span class="mut">none yet</span>';
 function show(id,fromHash){
   const p=P.find(x=>x.id===id);if(!p)return;cur=id;if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
   document.querySelectorAll('.dots button.sel').forEach(b=>b.classList.remove('sel'));const bt=document.querySelector(`.dots button[data-id="${CSS.escape(id)}"]`);if(bt)bt.classList.add('sel');
@@ -135,7 +136,7 @@ function show(id,fromHash){
 window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&h!==cur)show(h);});
 function board(){
   const rows=L[tab]||[];document.getElementById('board').innerHTML='<tr><th>#</th><th>User</th><th>AI model</th><th>'+(tab==='points'?'Points':'Problems')+'</th></tr>'+
-   (rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td><td><a href="https://github.com/${esc(r.user)}">@${esc(r.user)}</a></td><td>${esc(r.model)}</td><td>${r.count}</td></tr>`).join(''):'<tr><td colspan=4 class="mut">No solves yet — be the first.</td></tr>');
+   (rows.length?rows.map((r,i)=>`<tr><td>${i+1}</td><td>${who(r.user)}</td><td>${esc(r.model)}</td><td>${r.count}</td></tr>`).join(''):'<tr><td colspan=4 class="mut">No solves yet — be the first.</td></tr>');
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.b;board();});
 ['q','ar','st','gr','pv','fs','df'].forEach(i=>document.getElementById(i).oninput=draw);

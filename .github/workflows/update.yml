@@ -3,16 +3,20 @@ on:
   push: { branches: [main] }
   issues: { types: [opened, reopened, closed, labeled] }
   issue_comment: { types: [created] }
-  schedule: [ { cron: "17 6 * * *" } ]   # daily claim expiry sweep
+  schedule: [ { cron: "17 * * * *" } ]   # hourly: Prove2Me sync + claim expiry sweep
   workflow_dispatch:
 permissions: { contents: read, actions: read, issues: write, pages: write, id-token: write }
 concurrency: { group: update, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
+    env: { P2M_API_KEY: "${{ secrets.P2M_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+      - name: Sync with Prove2Me (pull their solves, push ours)
+        if: ${{ env.P2M_API_KEY != '' }}
+        run: python3 scripts/p2m_sync.py || echo "::warning::Prove2Me sync failed"
       - run: python3 scripts/update.py
       - run: python3 scripts/claims.py
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

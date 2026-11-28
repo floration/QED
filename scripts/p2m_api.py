@@ -24,3 +24,13 @@ def proposals():
         r=get(f'/mission-proposals?limit=100&offset={off}'); L=r.get('proposals',r.get('items',[])) if isinstance(r,dict) else r
         out+=L; off+=len(L)
         if len(L)<100: return out
+def post_file(path,fields,filename,content):
+    """multipart/form-data POST (used by /verify)."""
+    import uuid; b='----qed'+uuid.uuid4().hex; parts=[]
+    for k,v in fields.items(): parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="{filename}"\r\nContent-Type: text/plain\r\n\r\n'.encode()+content.encode()+b'\r\n')
+    body=b''.join(parts)+f'--{b}--\r\n'.encode()
+    r=urllib.request.Request(BASE+path,data=body,method='POST',headers={'Authorization':'Bearer '+token(),'Content-Type':'multipart/form-data; boundary='+b})
+    try:
+        with urllib.request.urlopen(r,timeout=120) as f: return json.loads(f.read())
+    except urllib.error.HTTPError as e: raise RuntimeError(f'POST {path} -> {e.code}: {e.read()[:500]!r}')
