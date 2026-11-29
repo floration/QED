@@ -1,0 +1,1 @@
+{"QED-E019/floration": [["    have hh' : volFun small w ≤ (hypVol big + E * R) / R := by\n      apply (le_div_iff₀ hR).mpr\n      convert hh using 1 <;> ring\n", "    have hh' : volFun small w ≤ (hypVol big + E * R) / R := by\n      apply (le_div_iff₀ hR).mpr\n      linarith [hh]\n"]]}
