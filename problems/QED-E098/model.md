@@ -7,7 +7,7 @@ Extended set · Grade A · QED Curated · Number theory
 
 **Plain words:** The primes are known to be evenly spread over residue classes, on average over moduli up to x^{5/8}, if the average is weighted by triply well-factorable weights. Push the exponent past 5/8, or show the dispersion method cannot.
 
-**Math:** Say (lambda_q)_{q<=Q} is triply well-factorable of level Q if for all Q1Q2Q3=Q there are 1-bounded alpha,beta,gamma supported on q_i<=Q_i with lambda=alpha*beta*gamma (Dirichlet convolution). Let theta* = sup of theta such that for all eps,A>0, fixed a!=0, and every such lambda of level Q=x^{theta-eps}: sum_{q<=Q,(q,a)=1} lambda_q(pi(x;q,a)-pi(x)/phi(q)) <<_{eps,A,a} x(log x)^{-A}. Known theta*>=5/8 (Pascadi). Prove theta*>5/8.
+**Math:** Say $(\lambda_q)_{q\le Q}$ is triply well-factorable of level $Q$ if for all $Q_1Q_2Q_3=Q$ there are 1-bounded $\alpha,\beta,\gamma$ supported on $q_i\le Q_i$ with $\lambda=\alpha*\beta*\gamma$ (Dirichlet convolution). Let $\theta^*$ be the supremum of $\theta$ such that for all $\varepsilon,A>0$, fixed $a\ne0$, and every such $\lambda$ of level $Q=x^{\theta-\varepsilon}$: $\sum_{q\le Q,(q,a)=1}\lambda_q\big(\pi(x;q,a)-\pi(x)/\varphi(q)\big)\ll_{\varepsilon,A,a}x(\log x)^{-A}$. Known: $\theta^*\ge5/8$ (Pascadi). Prove $\theta^*>5/8$.
 
 **Credit:** A. Pascadi, arXiv:2505.00653 (2025), Thm 1.3 and remarks on the 5/8 limit; J. D. Lichtman, arXiv:2309.08522 (2023); triply well-factorable weights from Maynard's equidistribution papers.
 

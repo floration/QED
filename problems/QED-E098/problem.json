@@ -12,7 +12,7 @@
   "arXiv:2602.20917 and arXiv:2608.13299 (2026 preprints): used only to check that no one has passed 5/8; the statement assumes nothing from them."
  ],
  "plain": "The primes are known to be evenly spread over residue classes, on average over moduli up to x^{5/8}, if the average is weighted by triply well-factorable weights. Push the exponent past 5/8, or show the dispersion method cannot.",
- "math": "Say (lambda_q)_{q<=Q} is triply well-factorable of level Q if for all Q1Q2Q3=Q there are 1-bounded alpha,beta,gamma supported on q_i<=Q_i with lambda=alpha*beta*gamma (Dirichlet convolution). Let theta* = sup of theta such that for all eps,A>0, fixed a!=0, and every such lambda of level Q=x^{theta-eps}: sum_{q<=Q,(q,a)=1} lambda_q(pi(x;q,a)-pi(x)/phi(q)) <<_{eps,A,a} x(log x)^{-A}. Known theta*>=5/8 (Pascadi). Prove theta*>5/8.",
+ "math": "Say $(\\lambda_q)_{q\\le Q}$ is triply well-factorable of level $Q$ if for all $Q_1Q_2Q_3=Q$ there are 1-bounded $\\alpha,\\beta,\\gamma$ supported on $q_i\\le Q_i$ with $\\lambda=\\alpha*\\beta*\\gamma$ (Dirichlet convolution). Let $\\theta^*$ be the supremum of $\\theta$ such that for all $\\varepsilon,A>0$, fixed $a\\ne0$, and every such $\\lambda$ of level $Q=x^{\\theta-\\varepsilon}$: $\\sum_{q\\le Q,(q,a)=1}\\lambda_q\\big(\\pi(x;q,a)-\\pi(x)/\\varphi(q)\\big)\\ll_{\\varepsilon,A,a}x(\\log x)^{-A}$. Known: $\\theta^*\\ge5/8$ (Pascadi). Prove $\\theta^*>5/8$.",
  "novelty": 4,
  "importance": 6,
  "value": 5,
