@@ -9,6 +9,10 @@ Every problem carries two labels:
 
 Some problems rest on 2026 preprints that are not yet refereed; the problem page lists them so you can check the premise first. Every main problem has a Lean statement; extended problems without one say `NOT YET FORMALIZED` and list what is missing. If a Lean statement does not match the informal problem, open an issue rather than exploiting it.
 
+## Partnered with Prove2Me
+
+QED is partnered with [Prove2Me](https://prove2.me), a platform for collaborative machine-checked mathematics. Every QED problem is also a Prove2Me mission, collected in [floration's QED benchmark](https://prove2.me/collections/floration-s-qed-benchmark). You can solve a problem on either site: proofs accepted on Prove2Me are credited on the QED board, and QED solutions are mirrored to Prove2Me (an hourly sync, `scripts/p2m_sync.py`). Prove2Me currently runs Lean v4.33.1, so a proof may need small changes to compile on both. Community: [Prove2Me Slack](https://join.slack.com/t/prove2me/shared_invite/zt-45osy6fki-i5zAjAjgklRPGUizSUf1Ig).
+
 Both sets are generated from `data/main.json` and `data/extended.json` by `scripts/gen_main.py`.
 
 ### Start here: the 8 test problems
