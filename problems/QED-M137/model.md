@@ -9,7 +9,7 @@ Main set · Grade A · QED Original · Analysis
 
 **Math:** Let $\nu>0$. Decide whether there exist $f\in C_c^\infty(\mathbb R^3\times(0,\infty);\mathbb R^3)$, $T>0$ and $x_*\in\mathbb R^3$ with $\operatorname{supp}f\cap\big(B(x_*,1)\times(0,\infty)\big)=\emptyset$ such that the unique smooth solution of $\partial_tu+(u\cdot\nabla)u+\nabla p=\nu\Delta u+f$, $\nabla\cdot u=0$, $u(\cdot,0)=0$ on $\mathbb R^3\times[0,T)$ satisfies $\sup_{t<T}\|u(t)\|_{L^2}<\infty$ and $\limsup_{t\uparrow T}\|u(t)\|_{L^\infty(B(x_*,r))}=\infty$ for every $r>0$. (By the scaling $u_\lambda(x,t)=\lambda u(\lambda x,\lambda^2t)$, the radius $1$ can be replaced by any $\rho>0$.)
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf

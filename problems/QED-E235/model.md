@@ -9,7 +9,7 @@ Extended set · Grade B · QED Extension · Geometry
 
 **Math:** Let $\mathcal K$ be the deltoidal trihexagonal (Laves $[3.4.6.4]$) tiling of $\mathbb R^2$ by congruent kites. A polykite is a union $P$ of finitely many tiles of $\mathcal K$ that is a closed topological disk. $P$ tiles the plane if $\mathbb R^2=\bigcup_j g_j(P)$ with $g_j$ isometries of $\mathbb R^2$ (reflections allowed) and the $g_j(P)$ having pairwise disjoint interiors. Is the set $\{P:\ P$ tiles the plane$\}$ decidable? (Variant: restrict to $g_j$ in the symmetry group of $\mathcal K$, i.e. kite-grid-aligned tilings.)
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/2303.10798

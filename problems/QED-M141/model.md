@@ -9,7 +9,7 @@ Main set · Grade B · QED Original · Analysis
 
 **Math:** Consider inviscid SQG on R^2: d_t theta + u.grad theta = f, u = grad^perp (-Delta)^{-1/2} theta, theta(.,0)=0. Decide whether there is f in C_c^infty(R^2 x (0,infty)) whose unique smooth solution on [0,T) satisfies limsup_{t->T} ||grad theta(t)||_{L^infty} = infty for some T < infty. (Variant, not part of the formal Claim: the same for supercritical dissipative SQG, + kappa(-Delta)^{alpha/2} theta with 0<alpha<1; for alpha>=1 smooth forcing gives global regularity.)
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf

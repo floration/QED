@@ -9,7 +9,7 @@ Main set · Grade B · QED Original · Geometry
 
 **Math:** Let $H$ be the hat polykite (area normalised to $1$); copies may be rotated and reflected. For a lattice $\Lambda\subset\mathbb R^2$ of covolume $A$, a packing of $T_\Lambda=\mathbb R^2/\Lambda$ is a finite family of isometric copies of $H$ in $T_\Lambda$ with disjoint interiors (each copy embedded). Let $g(A)=\inf_{\Lambda:\,\mathrm{covol}(\Lambda)=A}\ \inf_{\text{packings}}\ \big(A-\#\text{copies}\big)$. Trivially $g(A)=O(\sqrt A)$. (i) Prove $g(A)\to\infty$ as $A\to\infty$. (ii) Determine the order of growth of $g$; in particular, is $g(A)\asymp\sqrt A$? Board target (the Lean Claim): (i); the infimum ranges over all lattices of covolume $A$, including arbitrarily thin tori. (ii) is a further question.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/2303.10798

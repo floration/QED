@@ -9,7 +9,7 @@ Extended set · Grade C · QED Extension · Geometry
 
 **Math:** Let $\gamma\subset\mathbb H^2$ be a Jordan curve and $d$ the hyperbolic metric. Prove there are four distinct points $p_1,p_2,p_3,p_4\in\gamma$ with $d(p_1,p_2)=d(p_2,p_3)=d(p_3,p_4)=d(p_4,p_1)$ and $d(p_1,p_3)=d(p_2,p_4)$ (so they are the vertices of a regular geodesic quadrilateral). First targets: rectifiable curves, or the analogue of Stromquist's locally monotone class.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/html/2507.07945v1

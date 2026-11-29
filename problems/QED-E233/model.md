@@ -9,7 +9,7 @@ Extended set · Grade C · QED Original · Number theory
 
 **Math:** Let $P(m)$ be the largest prime factor of $m$. Prove $P(2^n+n)/n\to\infty$ as $n\to\infty$. (Intermediate target: $P(2^n+n)\ge n$ for all large $n$.)
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/0704.1327

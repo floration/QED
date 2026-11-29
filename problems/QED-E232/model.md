@@ -9,7 +9,7 @@ Extended set · Grade C · QED Extension · Number theory
 
 **Math:** Let $\mathcal S$ be the set of positive integers with no digit $7$ in base $10$, and for $(a,q)=1$ let $\pi_{\mathcal S}(x;q,a)=\#\{p\le x \text{ prime}: p\in\mathcal S,\ p\equiv a \ (q)\}$, $\pi_{\mathcal S}(x)=\pi_{\mathcal S}(x;1,0)$. Prove there is $\theta>0$ such that for every $A>0$: $\sum_{q\le x^{\theta},\,(q,10)=1}\ \max_{(a,q)=1}\big|\pi_{\mathcal S}(x;q,a)-\pi_{\mathcal S}(x)/\varphi(q)\big|\ll_A \pi_{\mathcal S}(x)(\log x)^{-A}$.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/1604.01041

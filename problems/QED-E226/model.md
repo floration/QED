@@ -9,7 +9,7 @@ Extended set · Grade C · QED Original · Logic & computability
 
 **Math:** Let $L\subseteq\mathbb N$ be defined recursively by $n\in L\iff n-p\notin L$ for every prime $p\le n$ (the P-positions of the subtraction game with subtraction set the primes; $L=\{0,1,9,10,25,34,35,49,\dots\}$, OEIS A025043). Prove that for no integer $k\ge2$ is the characteristic sequence of $L$ $k$-automatic.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://oeis.org/A025043

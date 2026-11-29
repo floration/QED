@@ -9,7 +9,7 @@ Extended set · Grade C · QED Original · Number theory
 
 **Math:** Let $P^+(m)$ be the largest prime factor of $m$. Prove that $\#\{p\le x\ \text{prime}: P^+(p^2+p+1)<p\}\gg x/\log x$. (Weaker targets: infinitely many such $p$; or $P^+(p^2+p+1)<p^{\theta}$ for a positive proportion of primes with some $\theta<2$ as small as possible.)
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/1603.07067

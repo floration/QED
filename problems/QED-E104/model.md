@@ -7,7 +7,7 @@ Extended set · Grade B · QED Curated · Number theory
 
 **Plain words:** The low-lying zeros of L(s,χ_d) for quadratic characters are known to follow the symplectic random-matrix law for test functions whose Fourier transform is supported in (−2,2) (Özlük–Snyder, Rubinstein and successors). Those results assumed GRH, which Alpöge proved for Dirichlet L-functions in Nov 2026, so they now hold unconditionally. Go beyond 2.
 
-**Math:** For the family of real primitive characters $\chi_{8d}$, $d$ odd squarefree, $X<d\le 2X$, and even Schwartz $\phi$ with $\operatorname{supp}\hat\phi\subset(-\sigma,\sigma)$, prove, assuming GRH for Dirichlet $L$-functions (now a theorem, Alpöge 2026; kept as a hypothesis to match the Lean statement), that $\frac1{|\mathcal F|}\sum_d\sum_{\gamma_d}\phi\!\big(\gamma_d\frac{\log X}{2\pi}\big)\to\int\phi(x)\big(1-\frac{\sin 2\pi x}{2\pi x}\big)dx$ for some $\sigma>2$.
+**Math:** For the family of real primitive characters $\chi_{8d}$, $d$ odd squarefree, $X<d\le 2X$, and even Schwartz $\phi$ with $\operatorname{supp}\hat\phi\subset(-\sigma,\sigma)$, prove, assuming GRH for Dirichlet $L$-functions (a Lean proof was announced by L. Alpöge in November 2026; kept as a hypothesis in the Lean statement), that $\frac1{|\mathcal F|}\sum_d\sum_{\gamma_d}\phi\!\big(\gamma_d\frac{\log X}{2\pi}\big)\to\int\phi(x)\big(1-\frac{\sin 2\pi x}{2\pi x}\big)dx$ for some $\sigma>2$.
 
 **Credit:** Özlük–Snyder (Canad. J. Math. 58, 2006; earlier 1999 work) and Rubinstein (Duke 2001) for support (−2,2); Katz–Sarnak (1999) density conjectures.
 
