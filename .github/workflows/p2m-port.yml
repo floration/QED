@@ -28,3 +28,8 @@ jobs:
           ! grep -q '^FAIL' results.txt
       - name: Smoke-test the Theorems module layout
         run: cd ../w && lake build Theorems.Thm_OpenProblems_QEDM004_claim Theorems.Thm_OpenProblems_QEDE037_claim 2>&1 | tail -5
+      - name: Compile the Prove2Me mirrors of every QED solution
+        run: |
+          cd ../w && mkdir -p Mirrors && python3 $GITHUB_WORKSPACE/scripts/p2m_mirror.py Mirrors
+          lake build $(grep -ho '^import Definitions\.Def_[A-Z0-9_]*' Mirrors/*.lean | sed 's/^import //' | sort -u) 2>&1 | tail -3
+          for f in Mirrors/*.lean; do if /usr/bin/time -f '%e s' timeout 900 lake env lean $f > $f.log 2>&1; then echo "OK $f"; else echo "FAIL $f"; grep -m 10 error $f.log; fi; done
