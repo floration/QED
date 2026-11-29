@@ -7,7 +7,7 @@ Extended set · Grade B · QED Curated · Number theory
 
 **Plain words:** Malle predicts about X^{1/2} log X quartic fields with Galois group A4 and discriminant up to X. Loughran–Paterson (2025) proved the matching lower bound. The best upper bound is still about X^{0.7785}. Lower the exponent.
 
-**Math:** Let N_{A4}(X) count quartic L/Q with Gal(L~/Q)=A4 and |Delta_L|<=X. Known: X^{1/2} log X << N_{A4}(X) << X^{0.7784...+eps} (Loughran-Paterson arXiv:2510.05248 Thm 1.1; BSTTTZ JAMS 2020 Thm 1.4). Prove N_{A4}(X) << X^{beta} for some beta<0.7784 (ideally beta=1/2+eps).
+**Math:** Let $N_{A_4}(X)$ count quartic fields $L/\mathbb{Q}$ with $\mathrm{Gal}(\tilde L/\mathbb{Q})\cong A_4$ and $|\Delta_L|\le X$. Known: $X^{1/2}\log X\ll N_{A_4}(X)\ll X^{0.7784\ldots+\varepsilon}$ (Loughran–Paterson, arXiv:2510.05248, Thm 1.1; BSTTTZ, JAMS 2020, Thm 1.4). Prove $N_{A_4}(X)\ll X^{\beta}$ for some $\beta<0.7784$ (ideally $\beta=1/2+\varepsilon$).
 
 **Credit:** Bhargava, Shankar, Taniguchi, Thorne, Tsimerman, Zhao, 'Bounds on 2-torsion in class groups of number fields and integral points on elliptic curves', JAMS 2020 (arXiv:1701.02458, Thm 1.4); Loughran-Paterson arXiv:2510.05248
 

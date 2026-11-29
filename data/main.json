@@ -2546,7 +2546,7 @@
   "results": null,
   "premise_risks": [],
   "plain": "The surface quasi-geostrophic (SQG) equation is a 2D model of geophysical flow. Whether it can blow up from smooth data is a famous open problem. Can at least a smooth, compactly supported push, applied to a fluid that starts at rest, make it blow up in finite time, as was done for 3D Navier–Stokes in 2026?",
-  "math": "Consider inviscid SQG on R^2: d_t theta + u.grad theta = f, u = grad^perp (-Delta)^{-1/2} theta, theta(.,0)=0. Decide whether there is f in C_c^infty(R^2 x (0,infty)) whose unique smooth solution on [0,T) satisfies limsup_{t->T} ||grad theta(t)||_{L^infty} = infty for some T < infty. (Variant, not part of the formal Claim: the same for supercritical dissipative SQG, + kappa(-Delta)^{alpha/2} theta with 0<alpha<1; for alpha>=1 smooth forcing gives global regularity.)",
+  "math": "Consider inviscid SQG on $\\mathbb{R}^2$: $\\partial_t\\theta+u\\cdot\\nabla\\theta=f$, $u=\\nabla^\\perp(-\\Delta)^{-1/2}\\theta$, $\\theta(\\cdot,0)=0$. Decide whether there is $f\\in C_c^\\infty(\\mathbb{R}^2\\times(0,\\infty))$ whose unique smooth solution on $[0,T)$ satisfies $\\limsup_{t\\to T}\\|\\nabla\\theta(t)\\|_{L^\\infty}=\\infty$ for some $T<\\infty$. (Variant, not part of the formal Claim: the same for supercritical dissipative SQG, $+\\kappa(-\\Delta)^{\\alpha/2}\\theta$ with $0<\\alpha<1$; for $\\alpha\\ge1$ smooth forcing gives global regularity.)",
   "novelty": 6,
   "importance": 6,
   "value": 6,

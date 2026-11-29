@@ -1756,7 +1756,7 @@
   "results": null,
   "premise_risks": [],
   "plain": "For LWE with secret in Z_q^n (q = poly(n)) and errors uniform in {0,1}, given m = C*n samples for a fixed constant C > 1, either give a polynomial-time (or 2^{o(n)}) algorithm, or prove hardness from standard LWE/worst-case lattice problems for m = C*n (beyond the n(1+O(1/log n)) samples of Micciancio-Peikert).",
-  "math": "Fix q=q(n) with 2<=q(n)<=poly(n), all of whose prime factors are at most n^{1/2+o(1)} (e.g. q<=sqrt(n), or q a power of 2), and a constant C>1; m=ceil(Cn). Decision binary-error LWE: given (A,b), A uniform in Z_q^{m x n}, b=As+e mod q (s uniform, e uniform in {0,1}^m) or b uniform. Show that for every such C and q either (a) some randomized 2^{o(n)}-time algorithm distinguishes with non-negligible advantage, or (b) the problem is polynomial-time hard assuming standard decision LWE is hard for some standard parameter family (dimension polynomially related to n, poly(n) modulus and samples, discrete Gaussian error of width alpha q' >= 2 sqrt(n')). Known: Arora-Ge solves m ~ n^2 in poly time; Micciancio-Peikert give (b) for m = n(1+O(1/log n)); for q with a prime factor n^{a+o(1)}, a>1/2, (a) follows from reduction mod p + normal form + ePrint 2026/2289.",
+  "math": "Fix $q=q(n)$ with $2\\le q(n)\\le\\mathrm{poly}(n)$, all of whose prime factors are at most $n^{1/2+o(1)}$ (e.g. $q\\le\\sqrt n$, or $q$ a power of 2), and a constant $C>1$; $m=\\lceil Cn\\rceil$. Decision binary-error LWE: given $(A,b)$ with $A$ uniform in $\\mathbb{Z}_q^{m\\times n}$, either $b=As+e \\bmod q$ ($s$ uniform, $e$ uniform in $\\{0,1\\}^m$) or $b$ uniform. Show that for every such $C$ and $q$ either (a) some randomized $2^{o(n)}$-time algorithm distinguishes with non-negligible advantage, or (b) the problem is polynomial-time hard assuming standard decision LWE is hard for some standard parameter family (dimension polynomially related to $n$, $\\mathrm{poly}(n)$ modulus and samples, discrete Gaussian error of width $\\alpha q'\\ge2\\sqrt{n'}$). Known: Arora–Ge solves $m\\sim n^2$ in polynomial time; Micciancio–Peikert give (b) for $m=n(1+O(1/\\log n))$; for $q$ with a prime factor $n^{a+o(1)}$, $a>1/2$, (a) follows from reduction mod $p$ + normal form + ePrint 2026/2289.",
   "novelty": 4,
   "importance": 6,
   "value": 6,
@@ -2117,7 +2117,7 @@
    "arXiv:2602.20917 and arXiv:2608.13299 (2026 preprints): used only to check that no one has passed 5/8; the statement assumes nothing from them."
   ],
   "plain": "The primes are known to be evenly spread over residue classes, on average over moduli up to x^{5/8}, if the average is weighted by triply well-factorable weights. Push the exponent past 5/8, or show the dispersion method cannot.",
-  "math": "Say (lambda_q)_{q<=Q} is triply well-factorable of level Q if for all Q1Q2Q3=Q there are 1-bounded alpha,beta,gamma supported on q_i<=Q_i with lambda=alpha*beta*gamma (Dirichlet convolution). Let theta* = sup of theta such that for all eps,A>0, fixed a!=0, and every such lambda of level Q=x^{theta-eps}: sum_{q<=Q,(q,a)=1} lambda_q(pi(x;q,a)-pi(x)/phi(q)) <<_{eps,A,a} x(log x)^{-A}. Known theta*>=5/8 (Pascadi). Prove theta*>5/8.",
+  "math": "Say $(\\lambda_q)_{q\\le Q}$ is triply well-factorable of level $Q$ if for all $Q_1Q_2Q_3=Q$ there are 1-bounded $\\alpha,\\beta,\\gamma$ supported on $q_i\\le Q_i$ with $\\lambda=\\alpha*\\beta*\\gamma$ (Dirichlet convolution). Let $\\theta^*$ be the supremum of $\\theta$ such that for all $\\varepsilon,A>0$, fixed $a\\ne0$, and every such $\\lambda$ of level $Q=x^{\\theta-\\varepsilon}$: $\\sum_{q\\le Q,(q,a)=1}\\lambda_q\\big(\\pi(x;q,a)-\\pi(x)/\\varphi(q)\\big)\\ll_{\\varepsilon,A,a}x(\\log x)^{-A}$. Known: $\\theta^*\\ge5/8$ (Pascadi). Prove $\\theta^*>5/8$.",
   "novelty": 4,
   "importance": 6,
   "value": 5,
@@ -2268,7 +2268,7 @@
    "arXiv:2602.23619 (Alberts-Bucur, 2026 preprint): cited only for the status 'no 2026 improvement'."
   ],
   "plain": "Malle predicts about X^{1/2} log X quartic fields with Galois group A4 and discriminant up to X. Loughran–Paterson (2025) proved the matching lower bound. The best upper bound is still about X^{0.7785}. Lower the exponent.",
-  "math": "Let N_{A4}(X) count quartic L/Q with Gal(L~/Q)=A4 and |Delta_L|<=X. Known: X^{1/2} log X << N_{A4}(X) << X^{0.7784...+eps} (Loughran-Paterson arXiv:2510.05248 Thm 1.1; BSTTTZ JAMS 2020 Thm 1.4). Prove N_{A4}(X) << X^{beta} for some beta<0.7784 (ideally beta=1/2+eps).",
+  "math": "Let $N_{A_4}(X)$ count quartic fields $L/\\mathbb{Q}$ with $\\mathrm{Gal}(\\tilde L/\\mathbb{Q})\\cong A_4$ and $|\\Delta_L|\\le X$. Known: $X^{1/2}\\log X\\ll N_{A_4}(X)\\ll X^{0.7784\\ldots+\\varepsilon}$ (Loughran–Paterson, arXiv:2510.05248, Thm 1.1; BSTTTZ, JAMS 2020, Thm 1.4). Prove $N_{A_4}(X)\\ll X^{\\beta}$ for some $\\beta<0.7784$ (ideally $\\beta=1/2+\\varepsilon$).",
   "novelty": 3,
   "importance": 5,
   "value": 6,
