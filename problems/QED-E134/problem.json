@@ -6,7 +6,7 @@
  "difficulty": 6.0,
  "grade": "A",
  "provenance": "Curated",
- "credit": "Conjectured value from the Mubayi–Rödl construction (the conjecture is usually attributed to them, but the problem is not person-named). Upper bound by Razborov. Related progress by Kamčev, Letzter, Pokrovskiy and the authors of arXiv:2506.03223.",
+ "credit": "Conjectured value from the Mubayi–Rödl construction. Upper bound by Razborov. Related progress by Kamčev, Letzter, Pokrovskiy and the authors of arXiv:2506.03223.",
  "premise_risks": [
   "The conjecture is sometimes informally attributed to Mubayi and Rödl, which is a mild naming risk. It is normally stated simply as 'π(C_5^3) = 2√3 − 3'.",
   "The best upper bound might have been sharpened slightly by unpublished flag-algebra runs (for example 0.4683 vs 0.468). This does not affect the target."

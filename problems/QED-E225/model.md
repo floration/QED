@@ -9,7 +9,7 @@ Extended set · Grade C · QED Original · Mathematical physics
 
 **Math:** Let $\mathcal T$ be a tiling of $\mathbb R^2$ by isometric copies (reflections allowed) of the Smith--Myers--Kaplan--Goodman-Strauss hat, and let $G_{\mathcal T}$ be its vertex--edge graph (vertices: the 13 polygon corners of each tile; edges: the boundary segments between consecutive vertices). Let $A_{\mathcal T}$ be the adjacency operator on $\ell^2(V(G_{\mathcal T}))$ and $\Sigma_{\mathcal T}$ its spectrum (expected to be independent of $\mathcal T$ by minimality of the hull). (a) Decide whether $\Sigma_{\mathcal T}$ is nowhere dense, i.e. contains no interval, for every hat tiling $\mathcal T$. (b) If so, decide whether $|\Sigma_{\mathcal T}|=0$.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/2307.11054

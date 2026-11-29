@@ -9,7 +9,7 @@ Extended set · Grade A · QED Curated · Combinatorics
 
 **Math:** For a 3-graph $H$ write $C_5^{(3)}\subseteq H$ if there are distinct $v_0,\dots,v_4\in V(H)$ with $\{v_i,v_{i+1},v_{i+2}\}\in E(H)$ for all $i\in\mathbb Z/5$. Let $\mathrm{ex}(n)=\max\{|E(H)|: |V(H)|=n,\ C_5^{(3)}\not\subseteq H\}$. Prove that $\pi(C_5^{(3)}):=\lim_{n\to\infty}\mathrm{ex}(n)/\binom n3 = 2\sqrt3-3$. (The limit exists by averaging; $\pi(C_5^{(3)})\ge 2\sqrt3-3$ is known.)
 
-**Credit:** Conjectured value from the Mubayi–Rödl construction (the conjecture is usually attributed to them, but the problem is not person-named). Upper bound by Razborov. Related progress by Kamčev, Letzter, Pokrovskiy and the authors of arXiv:2506.03223.
+**Credit:** Conjectured value from the Mubayi–Rödl construction. Upper bound by Razborov. Related progress by Kamčev, Letzter, Pokrovskiy and the authors of arXiv:2506.03223.
 
 **Rests on recent unrefereed work. Check these premises first:**
 - The conjecture is sometimes informally attributed to Mubayi and Rödl, which is a mild naming risk. It is normally stated simply as 'π(C_5^3) = 2√3 − 3'.

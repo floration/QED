@@ -9,7 +9,7 @@ Main set · Grade B · QED Extension · Number theory
 
 **Math:** Let $s_q(n)$ be the sum of the base-$q$ digits of $n$. Prove that there are infinitely many primes $p$ with $s_2(p)=s_3(p)$. (Stronger target: $\#\{p\le N:s_2(p)=s_3(p)\}\ge N^{c}$ for some $c>0$; heuristically the count is $N^{\log3/\log4+o(1)}$-type up to the $1/\log N$ prime density.) Board target (the Lean Claim): infinitude only. The counting exponent above is a heuristic and is conjectural; no prime-sensitive large-deviation calculation supports it yet.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/2105.11173

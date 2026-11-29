@@ -9,7 +9,7 @@ Extended set · Grade B · QED Original · Number theory
 
 **Math:** Let $\mathcal A=\{m\ge1:\ \text{the decimal expansion of }m\text{ contains no digit }7\}$. Prove that $\#\{n\le x:\ n^2\in\mathcal A\}=x^{\,1+2\log_{10}(9/10)+o(1)}$ as $x\to\infty$ (exponent $\approx0.9085$). The lower bound $\ge x^{1+2\log_{10}(9/10)-o(1)}$ is the main difficulty; even an asymptotic for the count in some fixed base $q\le 10$ would be new.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **QED results so far (reviewer-derived; check before relying on them):** Note: infinitude is trivial (n=10^k), which is why the board asks for the counting exponent.
 

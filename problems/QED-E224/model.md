@@ -9,7 +9,7 @@ Extended set · Grade C · QED Original · Games
 
 **Math:** Let $\mathcal P\subset\mathbb N_0$ be the P-positions of subtract-a-square: $0\in\mathcal P$, and $n\in\mathcal P$ iff $n-k^2\notin\mathcal P$ for all $1\le k\le\sqrt n$. Prove that $\mathcal P$ contains infinitely many primes.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://en.wikipedia.org/wiki/Subtract_a_square

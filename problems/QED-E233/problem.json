@@ -6,7 +6,7 @@
  "difficulty": 7.0,
  "grade": "C",
  "provenance": "Original",
- "credit": "QED original (archived Nov 2026, restored after re-review).",
+ "credit": "QED original.",
  "plain": "Show the largest prime factor of 2^n + n grows faster than any fixed multiple of n.",
  "math": "Let $P(m)$ be the largest prime factor of $m$. Prove $P(2^n+n)/n\\to\\infty$ as $n\\to\\infty$. (Intermediate target: $P(2^n+n)\\ge n$ for all large $n$.)",
  "novelty": 6,

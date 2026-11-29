@@ -9,7 +9,7 @@ Main set · Grade B · QED Original · Number theory
 
 **Math:** Let P(n) denote the largest prime factor of n >= 2. Prove that for every q >= 2 and a,b in (Z/qZ)^x, the natural density of {n >= 2: P(n) = a, P(n+1) = b (mod q)} equals phi(q)^{-2}. In particular (q=10), for all a,b in {1,3,7,9}, #{2<=n<=x: P(n)=a, P(n+1)=b (mod 10)} ~ x/16. (A logarithmic-density version is a natural first step.)
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/1710.01195

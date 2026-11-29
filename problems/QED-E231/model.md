@@ -9,7 +9,7 @@ Extended set · Grade C · QED Original · Mathematical physics
 
 **Math:** For a hat tiling $\mathcal T$ let $G_{\mathcal T}$ be its planar graph: vertices are points lying in at least three tiles, edges are the boundary arcs between consecutive such points. Put spin $S_v=\deg(v)/2$ at each $v$ and, for finite $\Lambda$, $H_\Lambda=\sum_{uv\in E(\Lambda)}P^{(S_u+S_v)}_{uv}$ (projection onto total spin $S_u+S_v$). Prove there is $\gamma>0$ such that for every hat tiling $\mathcal T$ the infinite-volume AKLT model on $G_{\mathcal T}$ has a unique frustration-free ground state $\omega$, and its GNS Hamiltonian $H_\omega$ has $\ker H_\omega=\mathbb C\Omega_\omega$ and $\operatorname{spec}(H_\omega)\setminus\{0\}\subseteq[\gamma,\infty)$.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/abs/1910.11810

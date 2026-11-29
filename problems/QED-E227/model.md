@@ -9,7 +9,7 @@ Extended set · Grade C · QED Extension · Combinatorics
 
 **Math:** Let $\Gamma_n$ be the graph on $[2n]$ with $xy$ an edge iff $x\ne y$ and $x+y$ is prime (bipartite: odd vs. even). Prove that for all sufficiently large $n$ (conjecturally all $n\ge4$), for every odd $a$ and even $b$ in $[2n]$, $\Gamma_n$ has a Hamiltonian path from $a$ to $b$.
 
-**Credit:** QED original (archived Nov 2026, restored after re-review).
+**Credit:** QED original.
 
 **References:**
 - https://arxiv.org/pdf/2609.19114
