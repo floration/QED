@@ -1,7 +1,7 @@
 {
  "id": "QED-M103",
  "set": "main",
- "title": "Order of magnitude of ex(n, C_8)",
+ "title": "Order of magnitude of $\\mathrm{ex}(n, C_8)$",
  "area": "Combinatorics",
  "difficulty": 7.5,
  "grade": "B",

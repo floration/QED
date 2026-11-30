@@ -1,12 +1,12 @@
 {
  "id": "QED-E158",
  "set": "extended",
- "title": "Once-reinforced random walk on Z^2: recurrent for some reinforcement?",
+ "title": "Once-reinforced random walk on $\\mathbb{Z}^2$: recurrent for some reinforcement?",
  "area": "Probability",
  "difficulty": 7.5,
  "grade": "A",
  "provenance": "Curated",
- "credit": "Davis (model); conjecture forms due to Sidoravicius (all beta, d=2) and Beffara (large reinforcement); stated as open in Bou-Rabee-Peres arXiv:2610.00090 Problem 3 and Kious-Schapira-Tarres arXiv:1807.07167.",
+ "credit": "Davis (model); conjecture forms due to Sidoravicius (all $\\beta$, $d=2$) and Beffara (large reinforcement); stated as open in Bou-Rabee-Peres arXiv:2610.00090 Problem 3 and Kious-Schapira-Tarres arXiv:1807.07167.",
  "premise_risks": [
   "Key status statements come from 2026 preprints (Bou-Rabee-Peres, Elboim-Kozma), not yet refereed",
   "Naming: the full 'every beta' and 'large beta' versions are attributed to Sidoravicius/Beffara; the 'some beta>1' claim is an unnamed weaker sub-question",

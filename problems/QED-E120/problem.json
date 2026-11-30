@@ -1,7 +1,7 @@
 {
  "id": "QED-E120",
  "set": "extended",
- "title": "Does ex(n, K_{4,4}) grow faster than n^{5/3}?",
+ "title": "Does $\\mathrm{ex}(n, K_{4,4})$ grow faster than $n^{5/3}$?",
  "area": "Combinatorics",
  "difficulty": 7.5,
  "grade": "A",

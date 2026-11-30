@@ -1,4 +1,4 @@
-# QED-E024 — Ramsey multiplicity constant of K_4
+# QED-E024 — Ramsey multiplicity constant of $K_4$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

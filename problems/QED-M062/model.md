@@ -7,7 +7,7 @@ Extended set · Grade B · QED Extension · Geometry
 
 **Plain words:** Glue regular tetrahedra face to face in a chain of length n; it can never close exactly. How close to closing can it get? Short arguments show the best gap is at least about 3^{-n/2} and, for infinitely many n, at most about 3^{-n/12}; counting suggests 3^{-n/6}. Narrow the exponent range [1/12, 1/2].
 
-**Math:** Let g(k) be the minimal Hausdorff distance between T_k and T_0 over non-backtracking face-reflection chains of length k, and κ := liminf_{n→∞} −(1/n) log₃ min_{1≤k≤n} g(k). Known: 1/12 ≤ κ ≤ 1/2 (heuristic κ = 1/6). Prove κ > 1/12, i.e. there are δ > 0 and N such that for every n ≥ N some non-backtracking chain of length between 1 and n ends within 3^{−(1/12+δ)n} of T_0.
+**Math:** Let $g(k)$ be the minimal Hausdorff distance between $T_k$ and $T_0$ over non-backtracking face-reflection chains of length $k$, and $\kappa := \liminf_{n\to\infty} -(1/n) \log_3 \min_{1\le k\le n} g(k)$. Known: $1/12 \le \kappa \le 1/2$ (heuristic $\kappa = 1/6$). Prove $\kappa > 1/12$, i.e. there are $\delta > 0$ and $N$ such that for every $n \ge N$ some non-backtracking chain of length between $1$ and $n$ ends within $3^{-(1/12+\delta)n}$ of $T_0$.
 
 **Credit:** Steinhaus problem; Świerczkowski (1959) non-closure; Elgersma & Wagon (2016), arXiv:1610.00280.
 

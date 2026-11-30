@@ -1,4 +1,4 @@
-# QED-M120 — Superlinear exponent for K_t-intersecting graph families
+# QED-M120 — Superlinear exponent for $K_t$-intersecting graph families
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

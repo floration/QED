@@ -1,4 +1,4 @@
-# QED-E158 — Once-reinforced random walk on Z^2: recurrent for some reinforcement?
+# QED-E158 — Once-reinforced random walk on $\mathbb{Z}^2$: recurrent for some reinforcement?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -9,7 +9,7 @@ Extended set · Grade A · QED Curated · Probability
 
 **Math:** Fix $\beta>1$. ORRW$(\beta)$ on $\mathbb Z^2$: $X_0=0$; let $E_t$ be the set of undirected nearest-neighbour edges traversed by $X$ up to time $t$, $w_t(e)=\beta$ if $e\in E_t$ and $w_t(e)=1$ otherwise, and $\Pr(X_{t+1}=y\mid X_0,\dots,X_t)=w_t(\{X_t,y\})/\sum_{z\sim X_t}w_t(\{X_t,z\})$ for $y\sim X_t$. Claim: there exists $\beta>1$ such that $\Pr(X_t=0\text{ for infinitely many }t)=1$.
 
-**Credit:** Davis (model); conjecture forms due to Sidoravicius (all beta, d=2) and Beffara (large reinforcement); stated as open in Bou-Rabee-Peres arXiv:2610.00090 Problem 3 and Kious-Schapira-Tarres arXiv:1807.07167.
+**Credit:** Davis (model); conjecture forms due to Sidoravicius (all $\beta$, $d=2$) and Beffara (large reinforcement); stated as open in Bou-Rabee-Peres arXiv:2610.00090 Problem 3 and Kious-Schapira-Tarres arXiv:1807.07167.
 
 **Rests on recent unrefereed work. Check these premises first:**
 - Key status statements come from 2026 preprints (Bou-Rabee-Peres, Elboim-Kozma), not yet refereed

@@ -7,7 +7,7 @@ Extended set · Grade B · QED Original · Geometry
 
 **Plain words:** A set in space contains a flat unit disc in every orientation. How small can its volume be? Such sets cannot have zero volume, unlike sets containing a needle in every direction.
 
-**Math:** For a unit vector ν let D_ν = {x ∈ ℝ³ : x·ν = 0, |x| ≤ 1}, and c_* = inf{|E| : E ⊂ ℝ³ compact, ∀ν ∃x_ν, x_ν + D_ν ⊂ E} (c_* > 0 by Marstrand/Falconer). Decide whether c_* < (4/3)π, i.e. whether some compact set containing a translate of every D_ν has smaller volume than the unit ball. (Determining c_* exactly and whether the infimum is attained are further questions.)
+**Math:** For a unit vector $\nu$ let $D_\nu = \{x \in \mathbb{R}^3 : x\cdot\nu = 0,\ |x| \le 1\}$, and $c_* = \inf\{|E| : E \subset \mathbb{R}^3 \text{ compact},\ \forall\nu\ \exists x_\nu,\ x_\nu + D_\nu \subset E\}$ ($c_* > 0$ by Marstrand/Falconer). Decide whether $c_* < (4/3)\pi$, i.e. whether some compact set containing a translate of every $D_\nu$ has smaller volume than the unit ball. (Determining $c_*$ exactly and whether the infimum is attained are further questions.)
 
 **Credit:** QED original.
 

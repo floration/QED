@@ -1,4 +1,4 @@
-# QED-M111 — An APN permutation of GF(2^8)
+# QED-M111 — An APN permutation of $\mathrm{GF}(2^8)$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -11,7 +11,7 @@ Main set · Grade A · QED Curated · Algebra
 
 **Reviewer note:** Known: There are no APN permutations for n=4 (Hou; exhaustive). Browning–Dillon–McQuistan–Wolfe 2010 found an APN permutation for n=6 (CCZ-equivalent to the Kim function). Hou, Nyberg and others showed that power (monomial) APN permutations do not exist in even dimension. Classical results (attributed to Nyberg / Seberry–Zhang–Zheng; I did not re-verify the source here) exclude quadratic APN permutations in even dimension. Millions of quadratic APN functions in dimension 8 are known (arXiv 2508.04644; ePrint 2026/2799), none CCZ-equivalent to a permutation as far as tested. arXiv 2611.10269 and ePrint 2026/2800 rule out the family $x^3+a^{-1}\mathrm{Tr}(a^3x^9)$ for all even $n\le24$. Recent papers treat existence for even $n\ge8$ as open.
 
-**Credit:** The 'big APN problem' (Dillon et al.; open since the 2009 n=6 discovery). Not named after a person.
+**Credit:** The 'big APN problem' (Dillon et al.; open since the 2009 $n=6$ discovery). Not named after a person.
 
 **Rests on recent unrefereed work. Check these premises first:**
 - Several 2026 sources are preprints, but the open status is long established in refereed literature.

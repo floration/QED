@@ -1,12 +1,12 @@
 {
  "id": "QED-M111",
  "set": "main",
- "title": "An APN permutation of GF(2^8)",
+ "title": "An APN permutation of $\\mathrm{GF}(2^8)$",
  "area": "Algebra",
  "difficulty": 7.5,
  "grade": "A",
  "provenance": "Curated",
- "credit": "The 'big APN problem' (Dillon et al.; open since the 2009 n=6 discovery). Not named after a person.",
+ "credit": "The 'big APN problem' (Dillon et al.; open since the 2009 $n=6$ discovery). Not named after a person.",
  "premise_risks": [
   "Several 2026 sources are preprints, but the open status is long established in refereed literature.",
   "Exhaustive search is infeasible (256! bijections), so a resolution needs ideas. A sufficiently clever structured search could still find an example.",

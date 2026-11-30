@@ -7,7 +7,7 @@ Main set · Grade B · QED Extension · Combinatorics
 
 **Plain words:** Sorting an array promised to avoid a fixed pattern needs at least log2 of the number of allowed orders comparisons, and Fredman's theorem says 2n more always suffice. How many extra comparisons per element are really needed? Show that fewer than 2n extra suffice for 1324-avoiding inputs, or show that a linear excess is necessary for some pattern.
 
-**Math:** For a permutation τ let C_τ(n) be the minimum worst-case number of comparisons of a decision tree (knowing τ) that sorts a_1,…,a_n under the promise that their order pattern lies in Av_n(τ), and δ_τ = limsup_n (C_τ(n) − log_2|Av_n(τ)|)/n ∈ [0,2]. Prove or disprove: δ_τ = 0 for every permutation τ.
+**Math:** For a permutation $\tau$ let $C_\tau(n)$ be the minimum worst-case number of comparisons of a decision tree (knowing $\tau$) that sorts $a_1,\dots,a_n$ under the promise that their order pattern lies in $\operatorname{Av}_n(\tau)$, and $\delta_\tau = \limsup_n (C_\tau(n) - \log_2|\operatorname{Av}_n(\tau)|)/n \in [0,2]$. Prove or disprove: $\delta_\tau = 0$ for every permutation $\tau$.
 
 **Credit:** Fredman 1976 (sorting with partial information); Opler, arXiv:2409.07868 (ESA 2025), sorting pattern-avoiding permutations
 

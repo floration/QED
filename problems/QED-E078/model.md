@@ -7,7 +7,7 @@ Extended set · Grade B · QED Extension · Combinatorics
 
 **Plain words:** Conjugate partitions always give representations of S_n of the same dimension, so at most (p(n)+sc(n))/2 of the p(n) irreducible representations can have distinct dimensions, where sc(n) = o(p(n)) counts self-conjugate partitions; so at most half asymptotically. Decide whether the fraction of distinct dimensions tends to a limit, and whether that limit is positive.
 
-**Math:** Let d(n) = #{f^λ : λ ⊢ n} be the number of distinct irreducible character degrees of S_n and p(n) the number of partitions of n. Prove or disprove: d(n)/p(n) converges to a positive limit L as n → ∞.
+**Math:** Let $d(n) = \#\{f^\lambda : \lambda \vdash n\}$ be the number of distinct irreducible character degrees of $S_n$ and $p(n)$ the number of partitions of $n$. Prove or disprove: $d(n)/p(n)$ converges to a positive limit $L$ as $n \to \infty$.
 
 **Reviewer note:** arXiv:2410.01726 supplies multiplicity data only and does not pose this question.
 

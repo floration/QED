@@ -1,4 +1,4 @@
-# QED-M030 — All-Edges Sparse Triangle below m^{4/3} on balanced instances
+# QED-M030 — All-Edges Sparse Triangle below $m^{4/3}$ on balanced instances
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,7 +7,7 @@ Main set · Grade A · QED Curated · Complexity
 
 **Plain words:** Solve All-Edges Sparse Triangle (for each of m edges, report whether it is in a triangle) in O(m^{4/3-eps}) time on general (balanced) sparse graphs, or derive an m^{4/3-o(1)} lower bound from a hypothesis that survives AVW (e.g. 4SUM, OV/SETH, or combinatorial BMM).
 
-**Math:** Model: word-RAM with Θ(log N)-bit words. Is there a fixed ε > 0 such that for all constants α, δ > 0 there is a randomized (success ≥ 2/3) algorithm that, given a tripartite graph on parts A, B, C with |A|=|B|=|C|=N, m ≥ α N^{3/2} edges and maximum degree ≤ δ√N, decides for every edge whether it lies in a triangle in time O(m^{4/3-ε})? (The conditional-hardness alternative is a separate question.)
+**Math:** Model: word-RAM with $\Theta(\log N)$-bit words. Is there a fixed $\varepsilon > 0$ such that for all constants $\alpha, \delta > 0$ there is a randomized (success $\ge 2/3$) algorithm that, given a tripartite graph on parts $A$, $B$, $C$ with $|A|=|B|=|C|=N$, $m \ge \alpha N^{3/2}$ edges and maximum degree $\le \delta\sqrt{N}$, decides for every edge whether it lies in a triangle in time $O(m^{4/3-\varepsilon})$? (The conditional-hardness alternative is a separate question.)
 
 **Reviewer note:** Context (Nov 2026): the OpenAI preprint refuting ETH/SETH removes the OV-based hardness route; the algorithmic question here is unaffected.
 

@@ -1,4 +1,4 @@
-# QED-E089 — Positive metric entropy for the x^4+y^4 billiard
+# QED-E089 — Positive metric entropy for the $x^4+y^4$ billiard
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -9,7 +9,7 @@ Extended set · Grade B · QED Curated · Dynamics
 
 **Math:** Let $\Phi$ be the billiard map of $\Omega=\{x^4+y^4\le1\}$, preserving the Liouville measure $\nu=\sin\theta\,ds\,d\theta$. Prove that $h_\nu(\Phi)>0$; equivalently, by Pesin's formula, that $\Phi$ has a nonzero Lyapunov exponent on a set of positive $\nu$-measure.
 
-**Credit:** O. Knill et al., billiards in l^p unit balls (lpbilliards.pdf, Harvard); positive metric entropy for smooth convex billiards / standard-map-type problem (classical open problem)
+**Credit:** O. Knill et al., billiards in $\ell^p$ unit balls (lpbilliards.pdf, Harvard); positive metric entropy for smooth convex billiards / standard-map-type problem (classical open problem)
 
 **References:**
 - https://legacy-www.math.harvard.edu/~knill/offprints/lpbilliards.pdf

@@ -7,7 +7,7 @@ Main set · Grade B · QED Extension · Graph theory
 
 **Plain words:** Ringel's conjecture, now a theorem for large n, says the complete graph on 2m+1 vertices splits into 2m+1 copies of any tree with m edges. Show the same holds for every forest with m edges. A stronger form asks that every such forest have a rho-labelling, which gives a cyclic decomposition.
 
-**Math:** Prove that for every m ≥ 1 and every forest F with m edges and no isolated vertices, E(K_{2m+1}) can be partitioned into 2m+1 subgraphs each isomorphic to F. Stronger form: every such F admits a ρ-labelling.
+**Math:** Prove that for every $m \ge 1$ and every forest $F$ with $m$ edges and no isolated vertices, $E(K_{2m+1})$ can be partitioned into $2m+1$ subgraphs each isomorphic to $F$. Stronger form: every such $F$ admits a $\rho$-labelling.
 
 **Credit:** Ringel (1963); Montgomery-Pokrovskiy-Sudakov (arXiv:2001.02665); Keevash-Staden (arXiv:2004.09947); Barrientos-Minion, EJGTA 4(2) 2016 (ρ-labelled forests)
 

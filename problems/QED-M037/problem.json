@@ -1,7 +1,7 @@
 {
  "id": "QED-M037",
  "set": "main",
- "title": "From S_2E to E^NP: near-maximum circuit lower bounds",
+ "title": "From $\\mathrm{S}_2\\mathrm{E}$ to $\\mathrm{E}^{\\mathrm{NP}}$: near-maximum circuit lower bounds",
  "area": "Complexity",
  "difficulty": 8.0,
  "grade": "B",
@@ -12,7 +12,7 @@
   "arXiv:2605.03306 (Hitchcock, May 2026 preprint): comeagerness result in S₂E; context only."
  ],
  "plain": "Prove E^NP is not contained in SIZE[2^n/n] (or even SIZE[2^{epsilon n}] for some eps>0 infinitely often); equivalently, put Range Avoidance in FP^NP for the relevant circuit classes, improving Li's FS_2^P algorithm.",
- "math": "Prove that for some ε > 0 there is L ∈ E^NP such that for infinitely many n, L ∩ {0,1}^n has no circuit of size 2^{εn} (stronger: for all large n). Related target (not claimed equivalent at this size): AVOID ∈ FP^NP, which by Korten (2021) implies E^NP ⊄ SIZE[2^n/n].",
+ "math": "Prove that for some $\\varepsilon > 0$ there is $L \\in \\mathrm{E}^{\\mathrm{NP}}$ such that for infinitely many $n$, $L \\cap \\{0,1\\}^n$ has no circuit of size $2^{\\varepsilon n}$ (stronger: for all large $n$). Related target (not claimed equivalent at this size): $\\mathrm{AVOID} \\in \\mathrm{FP}^{\\mathrm{NP}}$, which by Korten (2021) implies $\\mathrm{E}^{\\mathrm{NP}} \\not\\subset \\mathrm{SIZE}[2^n/n]$.",
  "novelty": 3,
  "importance": 8,
  "value": 6,

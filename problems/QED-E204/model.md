@@ -1,4 +1,4 @@
-# QED-E204 — Solve x^2 + y^5 = z^7, the smallest open generalized Fermat equation
+# QED-E204 — Solve $x^2 + y^5 = z^7$, the smallest open generalized Fermat equation
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

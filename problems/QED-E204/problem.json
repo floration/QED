@@ -1,7 +1,7 @@
 {
  "id": "QED-E204",
  "set": "extended",
- "title": "Solve x^2 + y^5 = z^7, the smallest open generalized Fermat equation",
+ "title": "Solve $x^2 + y^5 = z^7$, the smallest open generalized Fermat equation",
  "area": "Number theory",
  "difficulty": 6.0,
  "grade": "B",

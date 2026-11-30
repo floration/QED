@@ -1,4 +1,4 @@
-# QED-E197 — Trifferent codes: an exponential improvement over (3/2)^n
+# QED-E197 — Trifferent codes: an exponential improvement over $(3/2)^n$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

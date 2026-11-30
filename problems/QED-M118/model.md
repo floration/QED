@@ -1,4 +1,4 @@
-# QED-M118 — Exponentially beat the 2^{-n} sphere-packing lower bound
+# QED-M118 — Exponentially beat the $2^{-n}$ sphere-packing lower bound
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

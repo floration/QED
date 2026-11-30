@@ -1,4 +1,4 @@
-# QED-M037 — From S_2E to E^NP: near-maximum circuit lower bounds
+# QED-M037 — From $\mathrm{S}_2\mathrm{E}$ to $\mathrm{E}^{\mathrm{NP}}$: near-maximum circuit lower bounds
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,7 +7,7 @@ Main set · Grade B · QED Curated · Complexity
 
 **Plain words:** Prove E^NP is not contained in SIZE[2^n/n] (or even SIZE[2^{epsilon n}] for some eps>0 infinitely often); equivalently, put Range Avoidance in FP^NP for the relevant circuit classes, improving Li's FS_2^P algorithm.
 
-**Math:** Prove that for some ε > 0 there is L ∈ E^NP such that for infinitely many n, L ∩ {0,1}^n has no circuit of size 2^{εn} (stronger: for all large n). Related target (not claimed equivalent at this size): AVOID ∈ FP^NP, which by Korten (2021) implies E^NP ⊄ SIZE[2^n/n].
+**Math:** Prove that for some $\varepsilon > 0$ there is $L \in \mathrm{E}^{\mathrm{NP}}$ such that for infinitely many $n$, $L \cap \{0,1\}^n$ has no circuit of size $2^{\varepsilon n}$ (stronger: for all large $n$). Related target (not claimed equivalent at this size): $\mathrm{AVOID} \in \mathrm{FP}^{\mathrm{NP}}$, which by Korten (2021) implies $\mathrm{E}^{\mathrm{NP}} \not\subset \mathrm{SIZE}[2^n/n]$.
 
 **Reviewer note:** Context (AI-lab announcement, treated as correct): OpenAI 378, The Exponential Time Hypothesis is False. Claims superlinear circuit lower bounds for a language in E^NP on infinitely many lengths, which is new for E^NP. Superlinear is far below the board's 2^{eps n} target, so this does not resolve it, but it changes the stated best-known E^NP lower bound.
 

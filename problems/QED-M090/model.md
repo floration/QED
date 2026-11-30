@@ -7,7 +7,7 @@ Main set · Grade A · QED Original · PDE
 
 **Plain words:** For the 3D wave equation with source |u|^p, small smooth data give global solutions exactly when p > 1+√2 (Strauss). Multiply the source by a factor that oscillates periodically in time with average zero, such as cos t. The global-existence proof still works above 1+√2. Every blow-up proof below it breaks, because they all need the source to be positive. Is the true threshold strictly smaller?
 
-**Math:** For u_tt − Δu = cos(t)|u|^p on R^{1+3} (continuous Kirchhoff–Duhamel mild solutions), is p_c < 1+√2, i.e. does some p in (1,1+√2) have small-data global existence for all real C_c^∞ data? Exact p_c, dependence on g and lifespan are not formalized; the all-g version is ClaimGeneral (secondary).
+**Math:** For $u_{tt} - \Delta u = \cos(t)|u|^p$ on $\mathbb{R}^{1+3}$ (continuous Kirchhoff–Duhamel mild solutions), is $p_c < 1+\sqrt{2}$, i.e. does some $p \in (1,1+\sqrt{2})$ have small-data global existence for all real $C_c^\infty$ data? Exact $p_c$, dependence on $g$ and lifespan are not formalized; the all-$g$ version is ClaimGeneral (secondary).
 
 **QED results so far (reviewer-derived; check before relying on them):** Bound p_c<=1+sqrt2 is correct: John/Zhou iteration uses only |F(u)|<=C|u|^p and |F(u)-F(v)|<=C(|u|+|v|)^{p-1}|u-v|, both hold for g(t)|u|^p. The 'resonance predicts 2' heuristic (exp of int t^{1-p}) is arithmetically right but not an argument; a normal-form attempt (H''=g) just recycles the oscillating factor, so nothing is proved.
 

@@ -7,7 +7,7 @@ Extended set · Grade C · QED Original · Complexity
 
 **Plain words:** Find an explicit family of large unsolvable Sudoku puzzles (n^2 by n^2 grids with some givens) for which any resolution proof that the puzzle has no solution must be exponentially long.
 
-**Math:** For n ≥ 2 and a partial assignment A of symbols [n²] to cells of the n²×n² grid, let SUD_n(A) be the CNF in variables x_{c,v} (cell c holds v) consisting of: unit clauses for A; for every cell c, ⋁_v x_{c,v} and ¬x_{c,v} ∨ ¬x_{c,w} (v ≠ w); for every row, column and n×n box U, every v and distinct c,c' ∈ U, ¬x_{c,v} ∨ ¬x_{c',v}; and for every U and v, ⋁_{c∈U} x_{c,v}. Give a family (A_n), computable from n (in unary) in polynomial time, and ε > 0 such that for all sufficiently large n, SUD_n(A_n) is unsatisfiable and every resolution refutation of SUD_n(A_n) has at least 2^{n^ε} clauses.
+**Math:** For $n \ge 2$ and a partial assignment $A$ of symbols $[n^2]$ to cells of the $n^2\times n^2$ grid, let $\mathrm{SUD}_n(A)$ be the CNF in variables $x_{c,v}$ (cell $c$ holds $v$) consisting of: unit clauses for $A$; for every cell $c$, $\bigvee_v x_{c,v}$ and $\neg x_{c,v} \lor \neg x_{c,w}$ ($v \ne w$); for every row, column and $n\times n$ box $U$, every $v$ and distinct $c,c' \in U$, $\neg x_{c,v} \lor \neg x_{c',v}$; and for every $U$ and $v$, $\bigvee_{c\in U} x_{c,v}$. Give a family $(A_n)$, computable from $n$ (in unary) in polynomial time, and $\varepsilon > 0$ such that for all sufficiently large $n$, $\mathrm{SUD}_n(A_n)$ is unsatisfiable and every resolution refutation of $\mathrm{SUD}_n(A_n)$ has at least $2^{n^\varepsilon}$ clauses.
 
 **Credit:** QED original.
 

@@ -1,4 +1,4 @@
-# QED-M142 — Lonely runner with speeds at most 2n
+# QED-M142 — Lonely runner with speeds at most $2n$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,7 +7,7 @@ Main set · Grade B · QED Original · Number theory
 
 **Plain words:** Tao proved the lonely runner conjecture when every speed is at most 1.2 times the number of runners. Push this to speeds at most twice the number of runners (and ideally any fixed multiple).
 
-**Math:** For distinct positive integers v_1,…,v_n let δ(v) = sup_{t∈ℝ} min_i ‖t v_i‖, where ‖·‖ is distance to the nearest integer. Prove that δ(v) ≥ 1/(n+1) for every n ≥ 1 and all distinct v_1,…,v_n ∈ {1,…,2n}. (Tao 2018, Prop. 1.5, proves this for speeds ≤ ⌊6n/5⌋; conjecturally there is no speed restriction.)
+**Math:** For distinct positive integers $v_1,\dots,v_n$ let $\delta(v) = \sup_{t\in\mathbb{R}} \min_i \|t v_i\|$, where $\|\cdot\|$ is distance to the nearest integer. Prove that $\delta(v) \ge 1/(n+1)$ for every $n \ge 1$ and all distinct $v_1,\dots,v_n \in \{1,\dots,2n\}$. (Tao 2018, Prop. 1.5, proves this for speeds $\le \lfloor 6n/5 \rfloor$; conjecturally there is no speed restriction.)
 
 **Credit:** QED original.
 

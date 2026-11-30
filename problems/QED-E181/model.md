@@ -1,4 +1,4 @@
-# QED-E181 — Is Out(F_3) linear?
+# QED-E181 — Is $\mathrm{Out}(F_3)$ linear?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

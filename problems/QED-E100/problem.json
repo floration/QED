@@ -1,7 +1,7 @@
 {
  "id": "QED-E100",
  "set": "extended",
- "title": "Improve H_1 <= 12 under EH alone",
+ "title": "Improve $H_1 \\le 12$ under EH alone",
  "area": "Number theory",
  "difficulty": 6.5,
  "grade": "B",

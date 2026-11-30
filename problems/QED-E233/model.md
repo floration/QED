@@ -1,4 +1,4 @@
-# QED-E233 — Largest prime factor of 2^n + n
+# QED-E233 — Largest prime factor of $2^n + n$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

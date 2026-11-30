@@ -1,7 +1,7 @@
 {
  "id": "QED-M128",
  "set": "main",
- "title": "Monochromatic rectangles in low-rank Boolean matrices: beating 2^{-sqrt r}",
+ "title": "Monochromatic rectangles in low-rank Boolean matrices: beating $2^{-\\sqrt{r}}$",
  "area": "Complexity",
  "difficulty": 7.0,
  "grade": "A",

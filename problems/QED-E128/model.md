@@ -1,4 +1,4 @@
-# QED-E128 — Only 2^{O(n^2)} triangulated 3-spheres on n vertices?
+# QED-E128 — Only $2^{O(n^2)}$ triangulated 3-spheres on $n$ vertices?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

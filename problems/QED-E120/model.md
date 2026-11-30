@@ -1,4 +1,4 @@
-# QED-E120 — Does ex(n, K_{4,4}) grow faster than n^{5/3}?
+# QED-E120 — Does $\mathrm{ex}(n, K_{4,4})$ grow faster than $n^{5/3}$?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
