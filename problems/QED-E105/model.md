@@ -1,4 +1,4 @@
-# QED-E105 — Push the Goldston–Gonek–Özlük–Snyder lower bound for Montgomery's F(alpha) beyond alpha = 1
+# QED-E105 — Push the Goldston–Gonek–Özlük–Snyder lower bound for Montgomery's $F(\alpha)$ beyond $\alpha=1$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

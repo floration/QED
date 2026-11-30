@@ -1,7 +1,7 @@
 {
  "id": "QED-E160",
  "set": "extended",
- "title": "Random 2-complexes are not simply connected at density c/sqrt(n)",
+ "title": "Random 2-complexes are not simply connected at density $c/\\sqrt{n}$",
  "area": "Probability",
  "difficulty": 5.0,
  "grade": "B",

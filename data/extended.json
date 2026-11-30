@@ -2327,7 +2327,7 @@
  {
   "id": "QED-E105",
   "review_id": "AS1-03",
-  "title": "Push the Goldston–Gonek–Özlük–Snyder lower bound for Montgomery's F(alpha) beyond alpha = 1",
+  "title": "Push the Goldston–Gonek–Özlük–Snyder lower bound for Montgomery's $F(\\alpha)$ beyond $\\alpha=1$",
   "area": "Number theory",
   "difficulty": 6.5,
   "grade": "B",
@@ -3991,7 +3991,7 @@
  {
   "id": "QED-E160",
   "review_id": "R5-K02",
-  "title": "Random 2-complexes are not simply connected at density c/sqrt(n)",
+  "title": "Random 2-complexes are not simply connected at density $c/\\sqrt{n}$",
   "area": "Probability",
   "difficulty": 5.0,
   "grade": "B",
