@@ -1,4 +1,4 @@
-# QED-E160 — Random 2-complexes are not simply connected at density c/sqrt(n)
+# QED-E160 — Random 2-complexes are not simply connected at density $c/\sqrt{n}$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
