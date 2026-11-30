@@ -1,4 +1,4 @@
-# QED-M025 — Periodic optimal colourings of Cayley graphs of Z^2
+# QED-M025 — Periodic optimal colourings of Cayley graphs of $\mathbb{Z}^2$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,7 +7,7 @@ Main set · Grade A · QED Curated · Combinatorics
 
 **Plain words:** Join two points of the integer grid when their difference lies in a fixed finite set D. If this graph can be properly coloured with k colours, can it always be coloured with k colours in a repeating, wallpaper-like pattern? On a line the answer is yes. For some infinite graphs built from trees it is no. The plane is the first open case, and a yes would also give an algorithm for the chromatic number.
 
-**Math:** For finite symmetric $D\subset\mathbb Z^2\setminus\{0\}$ let $G_D=\mathrm{Cay}(\mathbb Z^2,D)$ with $\chi(G_D)=k<\infty$. Must $G_D$ have a proper $k$-colouring invariant under a finite-index subgroup of $\mathbb Z^2$? Equivalently, does the $k$-colouring subshift $X_{D,k}\subset\{1..k\}^{\mathbb Z^2}$ always contain a periodic point? (A yes makes $\{(D,k):\chi(G_D)\le k\}$ decidable via compactness plus enumeration of periodic colourings. A no gives the first weakly aperiodic colouring subshift on $\mathbb Z^2$.) Same question for $\mathbb Z^d$, $d\ge3$.
+**Math:** For finite symmetric $D\subset\mathbb Z^2\setminus\{0\}$ let $G_D=\mathrm{Cay}(\mathbb Z^2,D)$ with $\chi(G_D)=k<\infty$. Must $G_D$ have a proper $k$-colouring invariant under a finite-index subgroup of $\mathbb Z^2$? Equivalently, does the $k$-colouring subshift $X_{D,k}\subset\{1,\dots,k\}^{\mathbb Z^2}$ always contain a periodic point? (A yes makes $\{(D,k):\chi(G_D)\le k\}$ decidable via compactness plus enumeration of periodic colourings. A no gives the first weakly aperiodic colouring subshift on $\mathbb Z^2$.) Same question for $\mathbb Z^d$, $d\ge3$.
 
 **Credit:** Posed for lattice Cayley graphs in 'The chromatic number of 4-dimensional lattices', arXiv:2407.03513 (2024); related: periodic colourings of quasi-transitive graphs, arXiv:2411.01951 (2024).
 

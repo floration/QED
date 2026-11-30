@@ -1,4 +1,4 @@
-# QED-E170 — Are lower Bruhat intervals in S_n rank-unimodal?
+# QED-E170 — Are lower Bruhat intervals in $S_n$ rank-unimodal?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

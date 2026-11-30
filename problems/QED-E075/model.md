@@ -7,7 +7,7 @@ Extended set · Grade B · QED Extension · Analysis
 
 **Plain words:** A fire spreads from a point, faster downwind: speed a + b cos(theta) in direction theta (0<=b<a). Firefighters build a barrier at speed sigma. Let sigma*(a,b) be the smallest speed that can confine the fire. Known: 1.626(a-b) <= sigma* <= 2 max (a+b cos theta) sin theta. Improve either bound, especially in the strong-wind limit b/a -> 1, where the lower bound tends to 0 but the upper bound stays near 2.6a.
 
-**Math:** With F_b = conv{r e^{i theta}: 0<=r<=1+b cos theta}, R_0 the open unit disc and Bressan-admissible barriers, prove that for some fixed b in (0,1) the fire can be confined with some sigma < 2 max_theta (1+b cos theta) sin theta, i.e. Bressan's anisotropic upper bound is not sharp.
+**Math:** With $F_b = \operatorname{conv}\{r e^{i\theta} : 0 \le r \le 1+b\cos\theta\}$, $R_0$ the open unit disc and Bressan-admissible barriers, prove that for some fixed $b \in (0,1)$ the fire can be confined with some $\sigma < 2 \max_\theta (1+b\cos\theta)\sin\theta$, i.e. Bressan's anisotropic upper bound is not sharp.
 
 **Credit:** A. Bressan, Differential inclusions and the control of forest fires, J. Differential Equations 2007 (non-isotropic Thm 5)
 

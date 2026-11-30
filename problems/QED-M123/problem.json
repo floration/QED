@@ -1,12 +1,12 @@
 {
  "id": "QED-M123",
  "set": "extended",
- "title": "Halving planes in 3-space: beat n^{5/2}",
+ "title": "Halving planes in 3-space: beat $n^{5/2}$",
  "area": "Geometry",
  "difficulty": 5.0,
  "grade": "A",
  "provenance": "Curated",
- "credit": "Problem of bounding halving planes / k-sets in R^3 (Barany-Furedi-Lovasz 1990, Dey-Edelsbrunner, Sharir-Smorodinsky-Tardos)",
+ "credit": "Problem of bounding halving planes / $k$-sets in $\\mathbb{R}^3$ (Barany-Furedi-Lovasz 1990, Dey-Edelsbrunner, Sharir-Smorodinsky-Tardos)",
  "premise_risks": [
   "OpenAI's unrefereed 2026 preprint claims a power saving for planar halving lines; if its method extends, 3D could fall quickly"
  ],

@@ -1,7 +1,7 @@
 {
  "id": "QED-M030",
  "set": "main",
- "title": "All-Edges Sparse Triangle below m^{4/3} on balanced instances",
+ "title": "All-Edges Sparse Triangle below $m^{4/3}$ on balanced instances",
  "area": "Complexity",
  "difficulty": 6.5,
  "grade": "A",
@@ -11,7 +11,7 @@
   "arXiv:2610.06783 (Alman-Vassilevska Williams, Oct 2026, unrefereed): the claim that lopsided AE-Sparse-Triangle (and 3SUM, APSP) are now truly subquadratic/subcubic, and that balanced instances remain open, i.e. the reason this is the live question and that 3SUM-based m^{4/3} hardness has fallen."
  ],
  "plain": "Solve All-Edges Sparse Triangle (for each of m edges, report whether it is in a triangle) in O(m^{4/3-eps}) time on general (balanced) sparse graphs, or derive an m^{4/3-o(1)} lower bound from a hypothesis that survives AVW (e.g. 4SUM, OV/SETH, or combinatorial BMM).",
- "math": "Model: word-RAM with Θ(log N)-bit words. Is there a fixed ε > 0 such that for all constants α, δ > 0 there is a randomized (success ≥ 2/3) algorithm that, given a tripartite graph on parts A, B, C with |A|=|B|=|C|=N, m ≥ α N^{3/2} edges and maximum degree ≤ δ√N, decides for every edge whether it lies in a triangle in time O(m^{4/3-ε})? (The conditional-hardness alternative is a separate question.)",
+ "math": "Model: word-RAM with $\\Theta(\\log N)$-bit words. Is there a fixed $\\varepsilon > 0$ such that for all constants $\\alpha, \\delta > 0$ there is a randomized (success $\\ge 2/3$) algorithm that, given a tripartite graph on parts $A$, $B$, $C$ with $|A|=|B|=|C|=N$, $m \\ge \\alpha N^{3/2}$ edges and maximum degree $\\le \\delta\\sqrt{N}$, decides for every edge whether it lies in a triangle in time $O(m^{4/3-\\varepsilon})$? (The conditional-hardness alternative is a separate question.)",
  "novelty": 5,
  "importance": 6,
  "value": 6,

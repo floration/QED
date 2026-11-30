@@ -1,4 +1,4 @@
-# QED-E151 — Rational 6-cycles of z^2+c
+# QED-E151 — Rational 6-cycles of $z^2+c$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

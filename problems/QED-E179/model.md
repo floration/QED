@@ -1,4 +1,4 @@
-# QED-E179 — Randomized query complexity of monotone graph properties beyond n^{4/3}
+# QED-E179 — Randomized query complexity of monotone graph properties beyond $n^{4/3}$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,7 +7,7 @@ Extended set · Grade A · QED Curated · Complexity
 
 **Plain words:** A graph property on n vertices is monotone if adding edges never destroys it (like connectivity or containing a triangle). A randomized algorithm may ask whether individual edges are present and must answer correctly with probability at least 2/3. Every nontrivial monotone property is believed to need about n^2 queries, but since Hajnal (1991) and Chakrabarti-Khot (2001) the best general lower bound has been stuck at roughly n^{4/3}. Can the exponent 4/3 be improved?
 
-**Math:** For n-vertex graph properties f that are invariant under vertex relabelling, monotone increasing and nontrivial (the empty graph lacks f, the complete graph has f), let R(f) be the bounded-error randomized decision-tree complexity: the least d such that a probability distribution over deterministic decision trees of depth at most d, each query asking whether a pair {i,j} is an edge, outputs f(G) with probability at least 2/3 for every graph G. Prove there exist $\varepsilon>0$ and $c>0$ such that $R(f)\ge c\,n^{4/3+\varepsilon}$ for every $n$ and every such $f$.
+**Math:** For $n$-vertex graph properties $f$ that are invariant under vertex relabelling, monotone increasing and nontrivial (the empty graph lacks $f$, the complete graph has $f$), let $R(f)$ be the bounded-error randomized decision-tree complexity: the least $d$ such that a probability distribution over deterministic decision trees of depth at most $d$, each query asking whether a pair $\{i,j\}$ is an edge, outputs $f(G)$ with probability at least $2/3$ for every graph $G$. Prove there exist $\varepsilon>0$ and $c>0$ such that $R(f)\ge c\,n^{4/3+\varepsilon}$ for every $n$ and every such $f$.
 
 **Credit:** Randomized evasiveness (Karp; Yao 1987); 4/3 barrier Hajnal 1991, Chakrabarti–Khot 2001.
 

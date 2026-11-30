@@ -9,7 +9,7 @@ Extended set · Grade B · QED Curated · Geometry
 
 **Math:** For a finite $S\subset\mathbb{R}^2$ with no three points collinear, let $e(S)$ be the number of 3-subsets $T\subseteq S$ with $\operatorname{conv}(T)\cap S=T$. Let $h_3(n)=\min_{|S|=n}e(S)$. Prove that there is $c>0$ with $h_3(n)\ge(1+c)\,n^2$ for all sufficiently large $n$. (Known: $n^2-\tfrac{32}{7}n+\tfrac{22}{7}\le h_3(n)\le(1.6195\ldots+o(1))\,n^2$.)
 
-**Credit:** Problem of determining h_3(n) asymptotically (Barany, Valtr and others); bounds by Katchalski-Meir, Dumitrescu, Garcia, Aichholzer et al., Barany-Valtr
+**Credit:** Problem of determining $h_3(n)$ asymptotically (Barany, Valtr and others); bounds by Katchalski-Meir, Dumitrescu, Garcia, Aichholzer et al., Barany-Valtr
 
 **Rests on recent unrefereed work. Check these premises first:**
 - An unpublished or less visible improvement of the n^2 lower bound may exist (searches found none)

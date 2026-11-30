@@ -6,7 +6,7 @@
  "difficulty": 5.0,
  "grade": "B",
  "provenance": "Curated",
- "credit": "Problem of determining h_3(n) asymptotically (Barany, Valtr and others); bounds by Katchalski-Meir, Dumitrescu, Garcia, Aichholzer et al., Barany-Valtr",
+ "credit": "Problem of determining $h_3(n)$ asymptotically (Barany, Valtr and others); bounds by Katchalski-Meir, Dumitrescu, Garcia, Aichholzer et al., Barany-Valtr",
  "premise_risks": [
   "An unpublished or less visible improvement of the n^2 lower bound may exist (searches found none)",
   "Lower bound attributions (Dumitrescu 2000, Garcia 2012) recalled from secondary sources; the 2014 bound is confirmed"

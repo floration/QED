@@ -1,4 +1,4 @@
-# QED-M109 — Are random Cayley graphs of S_n expanders?
+# QED-M109 — Are random Cayley graphs of $S_n$ expanders?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

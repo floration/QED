@@ -1,4 +1,4 @@
-# QED-E217 — Does a generalized quadrangle of order (4,11) exist?
+# QED-E217 — Does a generalized quadrangle of order $(4,11)$ exist?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,7 +7,7 @@ Extended set · Grade B · QED Curated · Combinatorics
 
 **Plain words:** A generalized quadrangle of order (s,t) is a point-line geometry in which every line has s+1 points, every point is on t+1 lines, two points share at most one line, and for every point P not on a line L exactly one point of L is collinear with P. For five points per line (s=4), the standard counting conditions allow t in {1,2,4,6,8,11,12,16}, and all but t=11 and t=12 are realised. Decide whether such a quadrangle exists for t=11 (the case t=12 is a separate problem).
 
-**Math:** For t = 11 only: decide whether there exists a finite incidence structure with nonempty point set, every line of size 5, every point on exactly 12 lines, two distinct lines meeting in at most one point, and for every P not on L exactly one Q on L collinear with P. (Case t = 12 to be posed as a separate problem with the same definitions.)
+**Math:** For $t = 11$ only: decide whether there exists a finite incidence structure with nonempty point set, every line of size $5$, every point on exactly $12$ lines, two distinct lines meeting in at most one point, and for every $P$ not on $L$ exactly one $Q$ on $L$ collinear with $P$. (Case $t = 12$ to be posed as a separate problem with the same definitions.)
 
 **Credit:** Open problem in Payne–Thas, Finite Generalized Quadrangles; SRG status from A. E. Brouwer's tables.
 

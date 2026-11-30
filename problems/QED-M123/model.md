@@ -1,4 +1,4 @@
-# QED-M123 — Halving planes in 3-space: beat n^{5/2}
+# QED-M123 — Halving planes in 3-space: beat $n^{5/2}$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -9,7 +9,7 @@ Extended set · Grade A · QED Curated · Geometry
 
 **Math:** For $S\subset\mathbb{R}^3$ with $|S|=n$ odd and no four points coplanar, let $h(S)$ be the number of $3$-subsets $T\subseteq S$ such that each open half-space bounded by $\operatorname{aff}(T)$ contains exactly $(n-3)/2$ points of $S$. Prove that there exist $\varepsilon>0$ and $C$ with $h(S)\le C\,n^{5/2-\varepsilon}$ for all such $S$.
 
-**Credit:** Problem of bounding halving planes / k-sets in R^3 (Barany-Furedi-Lovasz 1990, Dey-Edelsbrunner, Sharir-Smorodinsky-Tardos)
+**Credit:** Problem of bounding halving planes / $k$-sets in $\mathbb{R}^3$ (Barany-Furedi-Lovasz 1990, Dey-Edelsbrunner, Sharir-Smorodinsky-Tardos)
 
 **Rests on recent unrefereed work. Check these premises first:**
 - OpenAI's unrefereed 2026 preprint claims a power saving for planar halving lines; if its method extends, 3D could fall quickly

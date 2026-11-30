@@ -1,4 +1,4 @@
-# QED-E100 — Improve H_1 <= 12 under EH alone
+# QED-E100 — Improve $H_1 \le 12$ under EH alone
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

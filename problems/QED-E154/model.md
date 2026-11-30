@@ -1,4 +1,4 @@
-# QED-E154 — Are the fractional parts of (3/2)^n dense?
+# QED-E154 — Are the fractional parts of $(3/2)^n$ dense?
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

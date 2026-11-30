@@ -1,7 +1,7 @@
 {
  "id": "QED-E233",
  "set": "extended",
- "title": "Largest prime factor of 2^n + n",
+ "title": "Largest prime factor of $2^n + n$",
  "area": "Number theory",
  "difficulty": 7.0,
  "grade": "C",

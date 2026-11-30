@@ -52,7 +52,7 @@
    "QED-internal derivation (unrefereed): the bounds 1/12 ≤ κ ≤ 1/2 (Hurwitz-order primitivity checked by computer only to n = 11). The formal Claim only uses the definitions, not these bounds."
   ],
   "plain": "Glue regular tetrahedra face to face in a chain of length n; it can never close exactly. How close to closing can it get? Short arguments show the best gap is at least about 3^{-n/2} and, for infinitely many n, at most about 3^{-n/12}; counting suggests 3^{-n/6}. Narrow the exponent range [1/12, 1/2].",
-  "math": "Let g(k) be the minimal Hausdorff distance between T_k and T_0 over non-backtracking face-reflection chains of length k, and κ := liminf_{n→∞} −(1/n) log₃ min_{1≤k≤n} g(k). Known: 1/12 ≤ κ ≤ 1/2 (heuristic κ = 1/6). Prove κ > 1/12, i.e. there are δ > 0 and N such that for every n ≥ N some non-backtracking chain of length between 1 and n ends within 3^{−(1/12+δ)n} of T_0.",
+  "math": "Let $g(k)$ be the minimal Hausdorff distance between $T_k$ and $T_0$ over non-backtracking face-reflection chains of length $k$, and $\\kappa := \\liminf_{n\\to\\infty} -(1/n) \\log_3 \\min_{1\\le k\\le n} g(k)$. Known: $1/12 \\le \\kappa \\le 1/2$ (heuristic $\\kappa = 1/6$). Prove $\\kappa > 1/12$, i.e. there are $\\delta > 0$ and $N$ such that for every $n \\ge N$ some non-backtracking chain of length between $1$ and $n$ ends within $3^{-(1/12+\\delta)n}$ of $T_0$.",
   "novelty": 7,
   "importance": 3,
   "value": 5,
@@ -253,12 +253,12 @@
  {
   "id": "QED-M123",
   "review_id": "R4-J24",
-  "title": "Halving planes in 3-space: beat n^{5/2}",
+  "title": "Halving planes in 3-space: beat $n^{5/2}$",
   "area": "Geometry",
   "difficulty": 5.0,
   "grade": "A",
   "provenance": "Curated",
-  "credit": "Problem of bounding halving planes / k-sets in R^3 (Barany-Furedi-Lovasz 1990, Dey-Edelsbrunner, Sharir-Smorodinsky-Tardos)",
+  "credit": "Problem of bounding halving planes / $k$-sets in $\\mathbb{R}^3$ (Barany-Furedi-Lovasz 1990, Dey-Edelsbrunner, Sharir-Smorodinsky-Tardos)",
   "results": null,
   "premise_risks": [
    "OpenAI's unrefereed 2026 preprint claims a power saving for planar halving lines; if its method extends, 3D could fall quickly"
@@ -291,7 +291,7 @@
   "results": "Uniform lower bound sketch (external audit, Nov 2026): thicken each disc by eta and take eta-separated normals up to sign; each slab has volume ~eta, pairwise intersections are O(eta^2/sin angle) uniformly in translations, and the angular kernel is integrable on the sphere, so Cauchy-Schwarz bounds the eta-neighbourhood's volume below by a positive constant; let eta -> 0 by compactness. So c_* > 0 with an explicit argument.",
   "premise_risks": [],
   "plain": "A set in space contains a flat unit disc in every orientation. How small can its volume be? Such sets cannot have zero volume, unlike sets containing a needle in every direction.",
-  "math": "For a unit vector ν let D_ν = {x ∈ ℝ³ : x·ν = 0, |x| ≤ 1}, and c_* = inf{|E| : E ⊂ ℝ³ compact, ∀ν ∃x_ν, x_ν + D_ν ⊂ E} (c_* > 0 by Marstrand/Falconer). Decide whether c_* < (4/3)π, i.e. whether some compact set containing a translate of every D_ν has smaller volume than the unit ball. (Determining c_* exactly and whether the infimum is attained are further questions.)",
+  "math": "For a unit vector $\\nu$ let $D_\\nu = \\{x \\in \\mathbb{R}^3 : x\\cdot\\nu = 0,\\ |x| \\le 1\\}$, and $c_* = \\inf\\{|E| : E \\subset \\mathbb{R}^3 \\text{ compact},\\ \\forall\\nu\\ \\exists x_\\nu,\\ x_\\nu + D_\\nu \\subset E\\}$ ($c_* > 0$ by Marstrand/Falconer). Decide whether $c_* < (4/3)\\pi$, i.e. whether some compact set containing a translate of every $D_\\nu$ has smaller volume than the unit ball. (Determining $c_*$ exactly and whether the infimum is attained are further questions.)",
   "novelty": 7,
   "importance": 4,
   "value": 5,
@@ -695,7 +695,7 @@
  {
   "id": "QED-E024",
   "set": "extended",
-  "title": "Ramsey multiplicity constant of K_4",
+  "title": "Ramsey multiplicity constant of $K_4$",
   "area": "Combinatorics",
   "difficulty": 3.5,
   "grade": "B-",
@@ -753,7 +753,7 @@
  {
   "id": "QED-E027",
   "set": "extended",
-  "title": "Largest cap set in F_3^7",
+  "title": "Largest cap set in $\\mathbb{F}_3^7$",
   "area": "Combinatorics",
   "difficulty": 5.0,
   "grade": "C",
@@ -1571,7 +1571,7 @@
    "arXiv:2610.36919 (2026 preprint): isotropic lower bound Lambda ~ 1.6262 (Thm 4.1), used for the lower bound recorded in the notes."
   ],
   "plain": "A fire spreads from a point, faster downwind: speed a + b cos(theta) in direction theta (0<=b<a). Firefighters build a barrier at speed sigma. Let sigma*(a,b) be the smallest speed that can confine the fire. Known: 1.626(a-b) <= sigma* <= 2 max (a+b cos theta) sin theta. Improve either bound, especially in the strong-wind limit b/a -> 1, where the lower bound tends to 0 but the upper bound stays near 2.6a.",
-  "math": "With F_b = conv{r e^{i theta}: 0<=r<=1+b cos theta}, R_0 the open unit disc and Bressan-admissible barriers, prove that for some fixed b in (0,1) the fire can be confined with some sigma < 2 max_theta (1+b cos theta) sin theta, i.e. Bressan's anisotropic upper bound is not sharp.",
+  "math": "With $F_b = \\operatorname{conv}\\{r e^{i\\theta} : 0 \\le r \\le 1+b\\cos\\theta\\}$, $R_0$ the open unit disc and Bressan-admissible barriers, prove that for some fixed $b \\in (0,1)$ the fire can be confined with some $\\sigma < 2 \\max_\\theta (1+b\\cos\\theta)\\sin\\theta$, i.e. Bressan's anisotropic upper bound is not sharp.",
   "novelty": 4,
   "importance": 3,
   "value": 3,
@@ -1624,7 +1624,7 @@
  {
   "id": "QED-E077",
   "review_id": "N-594",
-  "title": "Critical linear firefighter rate on Z^3",
+  "title": "Critical linear firefighter rate on $\\mathbb{Z}^3$",
   "area": "Combinatorics",
   "difficulty": 3.0,
   "grade": "B",
@@ -1633,7 +1633,7 @@
   "results": "c* >= 8/243 (~0.033), elementary: Loomis-Whitney gives |vertex boundary of B| >= |B|^{2/3}; for c<2a^2-6a^3 with a=2/9, a large initial cube burns forever by induction b_t >= (a(t+T0))^3. Using the asymptotically sharp Wang-Wang vertex isoperimetry (l1-balls, constant 4(3/4)^{2/3}) the same argument heuristically gives ~32/27, not checked rigorously c* <= 8, elementary: protect the l1-sphere |x|_1=D (4D^2+2 vertices) before step D-R; c>8 suffices for large D.",
   "premise_risks": [],
   "plain": "On the 3D grid, a finite fire spreads to all unprotected neighbours each step, and at step t you may protect about ct new vertices. It is known that linear growth is the right order. Elementary arguments show that rate c>8 always contains the fire and that c<32/27 does not. Narrow this gap, or find the exact critical rate.",
-  "math": "Let c* = inf{c : for every finite initial fire B_0 ⊂ Z^3 there is a protection schedule with at most ⌊ct⌋ newly protected vertices at step t that keeps the total burnt set finite}. Elementary: the growth recursion |B_{t+1}| ≥ |B_t| + |∂B_t| − c(t+1)(t+2)/2 with the Wang–Wang vertex-isoperimetric inequality in Z^3 gives c* ≥ 32/27; numerics suggest a static wall gives c* ≲ 6.4. Target: prove c* > 32/27, i.e. some rate c > 32/27 fails to contain some finite outbreak.",
+  "math": "Let $c^* = \\inf\\{c : \\text{for every finite initial fire } B_0 \\subset \\mathbb{Z}^3 \\text{ there is a protection schedule with at most } \\lfloor ct\\rfloor \\text{ newly protected vertices at step } t \\text{ that keeps the total burnt set finite}\\}$. Elementary: the growth recursion $|B_{t+1}| \\ge |B_t| + |\\partial B_t| - c(t+1)(t+2)/2$ with the Wang–Wang vertex-isoperimetric inequality in $\\mathbb{Z}^3$ gives $c^* \\ge 32/27$; numerics suggest a static wall gives $c^* \\lesssim 6.4$. Target: prove $c^* > 32/27$, i.e. some rate $c > 32/27$ fails to contain some finite outbreak.",
   "novelty": 6,
   "importance": 4,
   "value": 5,
@@ -1665,7 +1665,7 @@
    "arXiv:2410.01726 (preprint, refereeing status unclear): the numerical data for n <= 129 and the suggested limit near 2.5 are context only; Claim does not depend on them."
   ],
   "plain": "Conjugate partitions always give representations of S_n of the same dimension, so at most (p(n)+sc(n))/2 of the p(n) irreducible representations can have distinct dimensions, where sc(n) = o(p(n)) counts self-conjugate partitions; so at most half asymptotically. Decide whether the fraction of distinct dimensions tends to a limit, and whether that limit is positive.",
-  "math": "Let d(n) = #{f^λ : λ ⊢ n} be the number of distinct irreducible character degrees of S_n and p(n) the number of partitions of n. Prove or disprove: d(n)/p(n) converges to a positive limit L as n → ∞.",
+  "math": "Let $d(n) = \\#\\{f^\\lambda : \\lambda \\vdash n\\}$ be the number of distinct irreducible character degrees of $S_n$ and $p(n)$ the number of partitions of $n$. Prove or disprove: $d(n)/p(n)$ converges to a positive limit $L$ as $n \\to \\infty$.",
   "novelty": 3,
   "importance": 4,
   "value": 5,
@@ -1777,7 +1777,7 @@
  {
   "id": "QED-E085",
   "review_id": "AS0-08",
-  "title": "How fast does eps_k vanish for k-OV in low dimension?",
+  "title": "How fast does $\\varepsilon_k$ vanish for $k$-OV in low dimension?",
   "area": "Complexity",
   "difficulty": 3.0,
   "grade": "B",
@@ -1786,7 +1786,7 @@
   "results": null,
   "premise_risks": [],
   "plain": "Dürr-Kipouridis-Lampis-Węgrzycki show k-OV is solvable in O(2^{(1-eps_k)d} n) for every fixed k, and that eps_k -> 0 is forced by the Set Cover Conjecture. Determine the decay rate: prove eps_k >= c/log k (eps_k >= 1/k - o(1) with a poly(n) factor is elementary: guess the solution vector with >= d/k zeros and solve the rest by a subset zeta transform), or show that eps_k >= omega(1/k) would refute the Set Cover Conjecture.",
-  "math": "Prove or disprove: there are absolute constants c > 0 and p ∈ ℕ such that for every k ≥ 2, k-OV on k sets of n vectors in {0,1}^d is solvable by a deterministic word-RAM algorithm in time O_k(2^{(1 - c/ln k) d} · n^p). (The exponent p must not depend on k: otherwise brute force n^k·d makes the statement trivial. Companion SCC direction is separate.)",
+  "math": "Prove or disprove: there are absolute constants $c > 0$ and $p \\in \\mathbb{N}$ such that for every $k \\ge 2$, $k$-OV on $k$ sets of $n$ vectors in $\\{0,1\\}^d$ is solvable by a deterministic word-RAM algorithm in time $O_k(2^{(1 - c/\\ln k) d} \\cdot n^p)$. (The exponent $p$ must not depend on $k$: otherwise brute force $n^k \\cdot d$ makes the statement trivial. Companion SCC direction is separate.)",
   "novelty": 6,
   "importance": 4,
   "value": 5,
@@ -1814,7 +1814,7 @@
   "results": null,
   "premise_risks": [],
   "plain": "Anand-van den Brand-McCarty give O~(n^2) preprocessing and O~(n^{2-1/d}) query time for Boolean Mv when M has VC-dimension d. Show, assuming OMv (or unconditionally in the cell-probe model), that n^{2-c/d} query time is necessary for some constant c, for d up to some omega(1) function; or improve the upper bound to n^{2-f(d)} with f(d) >> 1/d.",
-  "math": "Assume the OMv conjecture (no randomized word-RAM algorithm solves OMv in total time O(n^{3-ε}) for any ε > 0). Prove there are c > 0 and D(n) → ∞ such that for every d(n) with 1 ≤ d(n) ≤ D(n), every ε > 0 and every p, no randomized algorithm with O(n^p) preprocessing answers the n online Boolean matrix-vector queries for n×n matrices of VC-dimension ≤ d(n) in total query time O(n^{3-c/d(n)-ε}) (amortized n^{2-c/d(n)-ε} per query). (Positive alternative is a separate question.)",
+  "math": "Assume the OMv conjecture (no randomized word-RAM algorithm solves OMv in total time $O(n^{3-\\varepsilon})$ for any $\\varepsilon > 0$). Prove there are $c > 0$ and $D(n) \\to \\infty$ such that for every $d(n)$ with $1 \\le d(n) \\le D(n)$, every $\\varepsilon > 0$ and every $p$, no randomized algorithm with $O(n^p)$ preprocessing answers the $n$ online Boolean matrix-vector queries for $n\\times n$ matrices of VC-dimension $\\le d(n)$ in total query time $O(n^{3-c/d(n)-\\varepsilon})$ (amortized $n^{2-c/d(n)-\\varepsilon}$ per query). (Positive alternative is a separate question.)",
   "novelty": 7,
   "importance": 4,
   "value": 5,
@@ -1844,7 +1844,7 @@
    "arXiv:2507.11375 (Berger-Turaev, 2025 preprint, refereeing status unverified): the problem assumes its Thm B (density of families with positive metric entropy at every parameter) and borrows its definition of Kolmogorov typicality."
   ],
   "plain": "Berger and Turaev showed that families of area-preserving surface maps having positive metric entropy at every parameter are dense among smooth families. Show this is typical, i.e. holds for a Kolmogorov-typical set of families (a residual set of families, each having positive entropy for Lebesgue-a.e. parameter, in the sense of Berger-Turaev), or find a robust obstruction.",
-  "math": "Take Σ = 𝕋² = ℝ²/ℤ² with the standard area form. For k ≥ 1 let 𝓕_k be the space of C^∞ families (f_p)_{p∈[0,1]^k} of symplectic diffeomorphisms of 𝕋² such that every f_p has an elliptic periodic point, with the C^∞ topology on (p,x) ↦ f_p(x), and 𝓕_+ = {families with h_Leb(f_p) > 0 for Lebesgue-a.e. p}. Prove or disprove: for every k ≥ 1, 𝓕_+ contains a countable intersection of open subsets dense in 𝓕_k (Kolmogorov typicality in the sense of Berger–Turaev). ¬Claim: for some k, 𝓕_+ contains no residual subset of 𝓕_k.",
+  "math": "Take $\\Sigma = \\mathbb{T}^2 = \\mathbb{R}^2/\\mathbb{Z}^2$ with the standard area form. For $k \\ge 1$ let $\\mathcal{F}_k$ be the space of $C^\\infty$ families $(f_p)_{p\\in[0,1]^k}$ of symplectic diffeomorphisms of $\\mathbb{T}^2$ such that every $f_p$ has an elliptic periodic point, with the $C^\\infty$ topology on $(p,x) \\mapsto f_p(x)$, and $\\mathcal{F}_+ = \\{\\text{families with } h_{\\mathrm{Leb}}(f_p) > 0 \\text{ for Lebesgue-a.e. } p\\}$. Prove or disprove: for every $k \\ge 1$, $\\mathcal{F}_+$ contains a countable intersection of open subsets dense in $\\mathcal{F}_k$ (Kolmogorov typicality in the sense of Berger–Turaev). $\\neg$Claim: for some $k$, $\\mathcal{F}_+$ contains no residual subset of $\\mathcal{F}_k$.",
   "novelty": 4,
   "importance": 6,
   "value": 4,
@@ -1890,12 +1890,12 @@
  {
   "id": "QED-E089",
   "review_id": "N-631",
-  "title": "Positive metric entropy for the x^4+y^4 billiard",
+  "title": "Positive metric entropy for the $x^4+y^4$ billiard",
   "area": "Dynamics",
   "difficulty": 6.5,
   "grade": "B",
   "provenance": "Curated",
-  "credit": "O. Knill et al., billiards in l^p unit balls (lpbilliards.pdf, Harvard); positive metric entropy for smooth convex billiards / standard-map-type problem (classical open problem)",
+  "credit": "O. Knill et al., billiards in $\\ell^p$ unit balls (lpbilliards.pdf, Harvard); positive metric entropy for smooth convex billiards / standard-map-type problem (classical open problem)",
   "results": null,
   "premise_risks": [],
   "plain": "The billiard table x^4 + y^4 <= 1 is smooth and convex, but its curvature vanishes at four points, so (by Mather) it has no caustics. Its phase space mixes stable islands with apparently chaotic regions. Prove that the chaos is real: on a set of positive measure, nearby trajectories separate exponentially fast.",
@@ -2086,7 +2086,7 @@
   "results": null,
   "premise_risks": [],
   "plain": "Put an Ising magnet on each tile of a hat tiling, with neighbouring tiles interacting. Show that there is one critical temperature shared by all hat tilings, and that near it the magnetisation, susceptibility and correlation length follow the square-lattice laws with exponents 1/8, 7/4 and 1. Part (i) of QED-M148 (the common critical temperature) is the first step of both problems.",
-  "math": "Let T be any hat tiling (tiling of ℂ by isometric copies, reflections allowed, of the Smith–Myers–Kaplan–Goodman-Strauss hat; all such tilings form the hull) and G its tile-adjacency graph (tiles sharing a boundary segment), with the J=1 ferromagnetic Ising model. Prove: there is β_c ∈ (0,∞), the same for all T, such that, with constants c, C, δ > 0 depending only on T: (a) the plus-state magnetization M_T(β,x) = 0 for all tiles x and 0 ≤ β ≤ β_c, and c(β−β_c)^{1/8} ≤ M_T(β,x) ≤ C(β−β_c)^{1/8} uniformly in x for β_c < β < β_c+δ; (b) for β_c−δ < β < β_c, χ_T(β) = sup_x Σ_y ⟨σ_xσ_y⟩_β satisfies c(β_c−β)^{−7/4} ≤ χ_T(β) ≤ C(β_c−β)^{−7/4}; (c) for β_c−δ < β < β_c, the inverse correlation length 1/ξ_T(β) = liminf_{|x−y|→∞} (−log⟨σ_xσ_y⟩_β/|x−y|) satisfies c(β_c−β) ≤ 1/ξ_T(β) ≤ C(β_c−β). Shared milestone: the existence of a common $\\beta_c$ is also part (i) of QED-M148; it can be credited separately from the exponent bounds.",
+  "math": "Let $T$ be any hat tiling (tiling of $\\mathbb{C}$ by isometric copies, reflections allowed, of the Smith–Myers–Kaplan–Goodman-Strauss hat; all such tilings form the hull) and $G$ its tile-adjacency graph (tiles sharing a boundary segment), with the $J=1$ ferromagnetic Ising model. Prove: there is $\\beta_c \\in (0,\\infty)$, the same for all $T$, such that, with constants $c, C, \\delta > 0$ depending only on $T$: (a) the plus-state magnetization $M_T(\\beta,x) = 0$ for all tiles $x$ and $0 \\le \\beta \\le \\beta_c$, and $c(\\beta-\\beta_c)^{1/8} \\le M_T(\\beta,x) \\le C(\\beta-\\beta_c)^{1/8}$ uniformly in $x$ for $\\beta_c < \\beta < \\beta_c+\\delta$; (b) for $\\beta_c-\\delta < \\beta < \\beta_c$, $\\chi_T(\\beta) = \\sup_x \\sum_y \\langle\\sigma_x\\sigma_y\\rangle_\\beta$ satisfies $c(\\beta_c-\\beta)^{-7/4} \\le \\chi_T(\\beta) \\le C(\\beta_c-\\beta)^{-7/4}$; (c) for $\\beta_c-\\delta < \\beta < \\beta_c$, the inverse correlation length $1/\\xi_T(\\beta) = \\liminf_{|x-y|\\to\\infty} (-\\log\\langle\\sigma_x\\sigma_y\\rangle_\\beta/|x-y|)$ satisfies $c(\\beta_c-\\beta) \\le 1/\\xi_T(\\beta) \\le C(\\beta_c-\\beta)$. Shared milestone: the existence of a common $\\beta_c$ is also part (i) of QED-M148; it can be credited separately from the exponent bounds.",
   "novelty": 4,
   "importance": 6,
   "value": 5,
@@ -2172,7 +2172,7 @@
  {
   "id": "QED-E100",
   "review_id": "AS1-01",
-  "title": "Improve H_1 <= 12 under EH alone",
+  "title": "Improve $H_1 \\le 12$ under EH alone",
   "area": "Number theory",
   "difficulty": 6.5,
   "grade": "B",
@@ -2209,7 +2209,7 @@
   "results": null,
   "premise_risks": [],
   "plain": "Banks, Ford and Tao showed that a random sieve model of the primes predicts the largest prime gap below x is about g(ξ log²x), where g is controlled by an extremal sieve quantity W_y. W_y is the fewest survivors in [0,y] after one residue class is removed for each prime up to √(y/log y). Narrow the bounds on W_y.",
-  "math": "Let W_y = min over residue choices (a_p) of #{n ∈ [0,y] ∩ ℤ : n ≢ a_p (mod p) for all primes p <= (y/log y)^{1/2}}. Known (Banks-Ford-Tao): (4+o(1)) y log log y/log^2 y <= W_y <= y/log y + O(y log log y/log^2 y). Prove or disprove: there is an absolute c > 0 with W_y >= c·y/log y for all sufficiently large y.",
+  "math": "Let $W_y = \\min$ over residue choices $(a_p)$ of $\\#\\{n \\in [0,y] \\cap \\mathbb{Z} : n \\not\\equiv a_p \\pmod{p} \\text{ for all primes } p \\le (y/\\log y)^{1/2}\\}$. Known (Banks-Ford-Tao): $(4+o(1))\\, y \\log\\log y/\\log^2 y \\le W_y \\le y/\\log y + O(y \\log\\log y/\\log^2 y)$. Prove or disprove: there is an absolute $c > 0$ with $W_y \\ge c \\cdot y/\\log y$ for all sufficiently large $y$.",
   "novelty": 5,
   "importance": 5,
   "value": 5,
@@ -2779,7 +2779,7 @@
  {
   "id": "QED-E120",
   "review_id": "R3-H09",
-  "title": "Does ex(n, K_{4,4}) grow faster than n^{5/3}?",
+  "title": "Does $\\mathrm{ex}(n, K_{4,4})$ grow faster than $n^{5/3}$?",
   "area": "Combinatorics",
   "difficulty": 7.5,
   "grade": "A",
@@ -3026,7 +3026,7 @@
  {
   "id": "QED-E128",
   "review_id": "R3-H18",
-  "title": "Only 2^{O(n^2)} triangulated 3-spheres on n vertices?",
+  "title": "Only $2^{O(n^2)}$ triangulated 3-spheres on $n$ vertices?",
   "area": "Topology",
   "difficulty": 6.5,
   "grade": "B",
@@ -3693,7 +3693,7 @@
   "difficulty": 5.0,
   "grade": "B",
   "provenance": "Curated",
-  "credit": "Problem of determining h_3(n) asymptotically (Barany, Valtr and others); bounds by Katchalski-Meir, Dumitrescu, Garcia, Aichholzer et al., Barany-Valtr",
+  "credit": "Problem of determining $h_3(n)$ asymptotically (Barany, Valtr and others); bounds by Katchalski-Meir, Dumitrescu, Garcia, Aichholzer et al., Barany-Valtr",
   "results": null,
   "premise_risks": [
    "An unpublished or less visible improvement of the n^2 lower bound may exist (searches found none)",
@@ -3718,7 +3718,7 @@
  {
   "id": "QED-E151",
   "review_id": "R4-J25",
-  "title": "Rational 6-cycles of z^2+c",
+  "title": "Rational 6-cycles of $z^2+c$",
   "area": "Dynamics",
   "difficulty": 6.0,
   "grade": "A",
@@ -3807,7 +3807,7 @@
  {
   "id": "QED-E154",
   "review_id": "R4-J28",
-  "title": "Are the fractional parts of (3/2)^n dense?",
+  "title": "Are the fractional parts of $(3/2)^n$ dense?",
   "area": "Analysis",
   "difficulty": 9.0,
   "grade": "A",
@@ -3926,12 +3926,12 @@
  {
   "id": "QED-E158",
   "review_id": "R5-K00",
-  "title": "Once-reinforced random walk on Z^2: recurrent for some reinforcement?",
+  "title": "Once-reinforced random walk on $\\mathbb{Z}^2$: recurrent for some reinforcement?",
   "area": "Probability",
   "difficulty": 7.5,
   "grade": "A",
   "provenance": "Curated",
-  "credit": "Davis (model); conjecture forms due to Sidoravicius (all beta, d=2) and Beffara (large reinforcement); stated as open in Bou-Rabee-Peres arXiv:2610.00090 Problem 3 and Kious-Schapira-Tarres arXiv:1807.07167.",
+  "credit": "Davis (model); conjecture forms due to Sidoravicius (all $\\beta$, $d=2$) and Beffara (large reinforcement); stated as open in Bou-Rabee-Peres arXiv:2610.00090 Problem 3 and Kious-Schapira-Tarres arXiv:1807.07167.",
   "results": null,
   "premise_risks": [
    "Key status statements come from 2026 preprints (Bou-Rabee-Peres, Elboim-Kozma), not yet refereed",
@@ -4300,7 +4300,7 @@
  {
   "id": "QED-E170",
   "review_id": "R5-K15",
-  "title": "Are lower Bruhat intervals in S_n rank-unimodal?",
+  "title": "Are lower Bruhat intervals in $S_n$ rank-unimodal?",
   "area": "Combinatorics",
   "difficulty": 6.0,
   "grade": "B",
@@ -4332,7 +4332,7 @@
  {
   "id": "QED-E171",
   "review_id": "R5-K17",
-  "title": "Beat the trivial x^{1/4} gap between sums of two squares",
+  "title": "Beat the trivial $x^{1/4}$ gap between sums of two squares",
   "area": "Number theory",
   "difficulty": 7.5,
   "grade": "A",
@@ -4572,7 +4572,7 @@
  {
   "id": "QED-E179",
   "review_id": "R5-K26",
-  "title": "Randomized query complexity of monotone graph properties beyond n^{4/3}",
+  "title": "Randomized query complexity of monotone graph properties beyond $n^{4/3}$",
   "area": "Complexity",
   "difficulty": 7.0,
   "grade": "A",
@@ -4585,7 +4585,7 @@
    "Formalizing randomized trees needs PMF over a finite type of trees; moderate effort"
   ],
   "plain": "A graph property on n vertices is monotone if adding edges never destroys it (like connectivity or containing a triangle). A randomized algorithm may ask whether individual edges are present and must answer correctly with probability at least 2/3. Every nontrivial monotone property is believed to need about n^2 queries, but since Hajnal (1991) and Chakrabarti-Khot (2001) the best general lower bound has been stuck at roughly n^{4/3}. Can the exponent 4/3 be improved?",
-  "math": "For n-vertex graph properties f that are invariant under vertex relabelling, monotone increasing and nontrivial (the empty graph lacks f, the complete graph has f), let R(f) be the bounded-error randomized decision-tree complexity: the least d such that a probability distribution over deterministic decision trees of depth at most d, each query asking whether a pair {i,j} is an edge, outputs f(G) with probability at least 2/3 for every graph G. Prove there exist $\\varepsilon>0$ and $c>0$ such that $R(f)\\ge c\\,n^{4/3+\\varepsilon}$ for every $n$ and every such $f$.",
+  "math": "For $n$-vertex graph properties $f$ that are invariant under vertex relabelling, monotone increasing and nontrivial (the empty graph lacks $f$, the complete graph has $f$), let $R(f)$ be the bounded-error randomized decision-tree complexity: the least $d$ such that a probability distribution over deterministic decision trees of depth at most $d$, each query asking whether a pair $\\{i,j\\}$ is an edge, outputs $f(G)$ with probability at least $2/3$ for every graph $G$. Prove there exist $\\varepsilon>0$ and $c>0$ such that $R(f)\\ge c\\,n^{4/3+\\varepsilon}$ for every $n$ and every such $f$.",
   "novelty": 2,
   "importance": 7,
   "value": 6,
@@ -4633,7 +4633,7 @@
  {
   "id": "QED-E181",
   "review_id": "R5-K28",
-  "title": "Is Out(F_3) linear?",
+  "title": "Is $\\mathrm{Out}(F_3)$ linear?",
   "area": "Algebra",
   "difficulty": 8.0,
   "grade": "A",
@@ -5128,7 +5128,7 @@
  {
   "id": "QED-E197",
   "review_id": "R6-L07",
-  "title": "Trifferent codes: an exponential improvement over (3/2)^n",
+  "title": "Trifferent codes: an exponential improvement over $(3/2)^n$",
   "area": "Combinatorics",
   "difficulty": 7.0,
   "grade": "A",
@@ -5342,7 +5342,7 @@
  {
   "id": "QED-E204",
   "review_id": "R6-L17",
-  "title": "Solve x^2 + y^5 = z^7, the smallest open generalized Fermat equation",
+  "title": "Solve $x^2 + y^5 = z^7$, the smallest open generalized Fermat equation",
   "area": "Number theory",
   "difficulty": 6.0,
   "grade": "B",
@@ -5731,7 +5731,7 @@
  {
   "id": "QED-E217",
   "review_id": "R6-L30",
-  "title": "Does a generalized quadrangle of order (4,11) exist?",
+  "title": "Does a generalized quadrangle of order $(4,11)$ exist?",
   "area": "Combinatorics",
   "difficulty": 8.0,
   "grade": "B",
@@ -5743,7 +5743,7 @@
    "Could not locate a 2024-2026 source that explicitly restates 'GQ(4,11), GQ(4,12) open', status inferred from Brouwer's live SRG table (point graphs open) and Payne–Thas"
   ],
   "plain": "A generalized quadrangle of order (s,t) is a point-line geometry in which every line has s+1 points, every point is on t+1 lines, two points share at most one line, and for every point P not on a line L exactly one point of L is collinear with P. For five points per line (s=4), the standard counting conditions allow t in {1,2,4,6,8,11,12,16}, and all but t=11 and t=12 are realised. Decide whether such a quadrangle exists for t=11 (the case t=12 is a separate problem).",
-  "math": "For t = 11 only: decide whether there exists a finite incidence structure with nonempty point set, every line of size 5, every point on exactly 12 lines, two distinct lines meeting in at most one point, and for every P not on L exactly one Q on L collinear with P. (Case t = 12 to be posed as a separate problem with the same definitions.)",
+  "math": "For $t = 11$ only: decide whether there exists a finite incidence structure with nonempty point set, every line of size $5$, every point on exactly $12$ lines, two distinct lines meeting in at most one point, and for every $P$ not on $L$ exactly one $Q$ on $L$ collinear with $P$. (Case $t = 12$ to be posed as a separate problem with the same definitions.)",
   "novelty": 2,
   "importance": 5,
   "value": 6,
@@ -5761,7 +5761,7 @@
  {
   "id": "QED-E218",
   "review_id": "R6-L30b",
-  "title": "Does a generalized quadrangle of order (4,12) exist?",
+  "title": "Does a generalized quadrangle of order $(4,12)$ exist?",
   "area": "Combinatorics",
   "difficulty": 6.5,
   "grade": "B",
@@ -5773,7 +5773,7 @@
    "Could not locate a 2024-2026 source that explicitly restates 'GQ(4,11), GQ(4,12) open', status inferred from Brouwer's live SRG table (point graphs open) and Payne–Thas"
   ],
   "plain": "A generalized quadrangle of order (s,t) is a point-line geometry in which every line has s+1 points, every point is on t+1 lines, two points share at most one line, and for every point P not on a line L exactly one point of L is collinear with P. For five points per line (s=4), the standard counting conditions allow t in {1,2,4,6,8,11,12,16}, and all but t=11 and t=12 are realised. Decide whether such a quadrangle exists for t=12 (the case t=11 is a separate problem).",
-  "math": "For t = 12 only: decide whether there exists a finite incidence structure with nonempty point set, every line of size 5, every point on exactly 13 lines, two distinct lines meeting in at most one point, and for every P not on L exactly one Q on L collinear with P. (Case t = 11 is posed as a separate problem with the same definitions.)",
+  "math": "For $t = 12$ only: decide whether there exists a finite incidence structure with nonempty point set, every line of size $5$, every point on exactly $13$ lines, two distinct lines meeting in at most one point, and for every $P$ not on $L$ exactly one $Q$ on $L$ collinear with $P$. (Case $t = 11$ is posed as a separate problem with the same definitions.)",
   "novelty": 2,
   "importance": 5,
   "value": 6,
@@ -5888,7 +5888,7 @@
   "results": null,
   "premise_risks": [],
   "plain": "Find an explicit family of large unsolvable Sudoku puzzles (n^2 by n^2 grids with some givens) for which any resolution proof that the puzzle has no solution must be exponentially long.",
-  "math": "For n ≥ 2 and a partial assignment A of symbols [n²] to cells of the n²×n² grid, let SUD_n(A) be the CNF in variables x_{c,v} (cell c holds v) consisting of: unit clauses for A; for every cell c, ⋁_v x_{c,v} and ¬x_{c,v} ∨ ¬x_{c,w} (v ≠ w); for every row, column and n×n box U, every v and distinct c,c' ∈ U, ¬x_{c,v} ∨ ¬x_{c',v}; and for every U and v, ⋁_{c∈U} x_{c,v}. Give a family (A_n), computable from n (in unary) in polynomial time, and ε > 0 such that for all sufficiently large n, SUD_n(A_n) is unsatisfiable and every resolution refutation of SUD_n(A_n) has at least 2^{n^ε} clauses.",
+  "math": "For $n \\ge 2$ and a partial assignment $A$ of symbols $[n^2]$ to cells of the $n^2\\times n^2$ grid, let $\\mathrm{SUD}_n(A)$ be the CNF in variables $x_{c,v}$ (cell $c$ holds $v$) consisting of: unit clauses for $A$; for every cell $c$, $\\bigvee_v x_{c,v}$ and $\\neg x_{c,v} \\lor \\neg x_{c,w}$ ($v \\ne w$); for every row, column and $n\\times n$ box $U$, every $v$ and distinct $c,c' \\in U$, $\\neg x_{c,v} \\lor \\neg x_{c',v}$; and for every $U$ and $v$, $\\bigvee_{c\\in U} x_{c,v}$. Give a family $(A_n)$, computable from $n$ (in unary) in polynomial time, and $\\varepsilon > 0$ such that for all sufficiently large $n$, $\\mathrm{SUD}_n(A_n)$ is unsatisfiable and every resolution refutation of $\\mathrm{SUD}_n(A_n)$ has at least $2^{n^\\varepsilon}$ clauses.",
   "novelty": 6,
   "importance": 3,
   "value": 4,
@@ -6139,7 +6139,7 @@
  {
   "id": "QED-E233",
   "review_id": "RA-N-484",
-  "title": "Largest prime factor of 2^n + n",
+  "title": "Largest prime factor of $2^n + n$",
   "area": "Number theory",
   "difficulty": 7.0,
   "grade": "C",

@@ -1,4 +1,4 @@
-# QED-M128 — Monochromatic rectangles in low-rank Boolean matrices: beating 2^{-sqrt r}
+# QED-M128 — Monochromatic rectangles in low-rank Boolean matrices: beating $2^{-\sqrt{r}}$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

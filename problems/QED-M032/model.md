@@ -1,4 +1,4 @@
-# QED-M032 — Beyond the D <= N^{0.172} wall for thin matrix products
+# QED-M032 — Beyond the $D \le N^{0.172}$ wall for thin matrix products
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,9 +7,9 @@ Main set · Grade B · QED Curated · Complexity
 
 **Plain words:** AVW's core subroutine computes requested entries of XY (N x D times D x N, D <= N^{eps}) in N^2/D^{c} operations; Majdoddin extends the regime to eps < ln4/(5 ln5) ~ 0.17227, matching Coppersmith's 1982 exponent for the same tensor. Either (a) extend the thin-product theorem to some eps > 0.17227 (e.g. via a different base identity, or settle Majdoddin's open thin product <34,2,35>), improving the APSP exponent below 2.9945 via the Alman–Vassilevska Williams/Majdoddin reductions (the 3SUM consequence is superseded: Chan–Itakura–Ma–Yu, arXiv:2610.42012, already give 3SUM in O(n^1.965) by other means); or (b) prove that every partial-product-tensor/Coppersmith-style scheme is limited to eps <= 0.17227.
 
-**Math:** Call ε good if there is γ > 0 such that for every constant K some deterministic word-RAM algorithm, given 1 ≤ D ≤ N^ε, X ∈ ℤ^{N×D}, Y ∈ ℤ^{D×N} with |entries| ≤ N^K and a list of at most N²/√D index pairs, outputs those entries of XY in O(N²/D^γ) time. Let ε* = sup of good ε. Is ε* > ln4/(5 ln5)? (Barrier version (b) is a separate question.)
+**Math:** Call $\varepsilon$ good if there is $\gamma > 0$ such that for every constant $K$ some deterministic word-RAM algorithm, given $1 \le D \le N^\varepsilon$, $X \in \mathbb{Z}^{N\times D}$, $Y \in \mathbb{Z}^{D\times N}$ with $|\text{entries}| \le N^K$ and a list of at most $N^2/\sqrt{D}$ index pairs, outputs those entries of $XY$ in $O(N^2/D^\gamma)$ time. Let $\varepsilon^* = \sup$ of good $\varepsilon$. Is $\varepsilon^* > \ln 4/(5 \ln 5)$? (Barrier version (b) is a separate question.)
 
-**Credit:** Majdoddin, Thin matrix products up to D ≤ N^0.172 and lossless reductions for 3SUM, Exact Triangle and APSP, arXiv:2610.17420 (Oct 2026); building on Alman–Vassilevska Williams arXiv:2610.06783.
+**Credit:** Majdoddin, Thin matrix products up to $D \le N^{0.172}$ and lossless reductions for 3SUM, Exact Triangle and APSP, arXiv:2610.17420 (Oct 2026); building on Alman–Vassilevska Williams arXiv:2610.06783.
 
 **Rests on recent unrefereed work. Check these premises first:**
 - arXiv:2610.06783 (Alman–Vassilevska Williams, Oct 2026 preprint): assumes the thin-product subroutine and the subquadratic 3SUM / subcubic APSP refutation.

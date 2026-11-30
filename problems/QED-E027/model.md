@@ -1,4 +1,4 @@
-# QED-E027 — Largest cap set in F_3^7
+# QED-E027 — Largest cap set in $\mathbb{F}_3^7$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

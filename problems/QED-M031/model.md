@@ -1,4 +1,4 @@
-# QED-M031 — All-Edges Triangle in the (n, n, sqrt n) tripartite regime
+# QED-M031 — All-Edges Triangle in the $(n, n, \sqrt{n})$ tripartite regime
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
@@ -7,7 +7,7 @@ Main set · Grade A · QED Curated · Complexity
 
 **Plain words:** Given a tripartite graph with parts of sizes n, n, sqrt(n) and O(n^{3/2}) edges, determine for every edge whether it lies in a triangle in O(n^{2-eps}) time (combinatorial or algebraic).
 
-**Math:** Is there ε > 0 and a randomized word-RAM algorithm that, for every tripartite graph on A, B, C with |A| = |B| = n, |C| = ceil(sqrt n) and O(n^{3/2}) edges, decides for every edge whether it lies in a triangle in time O(n^{2-ε})? (Main question; a fine-grained reduction from balanced All-Edges Sparse Triangle at m^{4/3-o(1)} would be evidence for a negative answer but is not itself a disproof.)
+**Math:** Is there $\varepsilon > 0$ and a randomized word-RAM algorithm that, for every tripartite graph on $A, B, C$ with $|A| = |B| = n$, $|C| = \lceil\sqrt{n}\,\rceil$ and $O(n^{3/2})$ edges, decides for every edge whether it lies in a triangle in time $O(n^{2-\varepsilon})$? (Main question; a fine-grained reduction from balanced All-Edges Sparse Triangle at $m^{4/3-o(1)}$ would be evidence for a negative answer but is not itself a disproof.)
 
 **Credit:** Alman, Vassilevska Williams, 'Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs', arXiv:2610.06783 (2026)
 

@@ -1,4 +1,4 @@
-# QED-E171 — Beat the trivial x^{1/4} gap between sums of two squares
+# QED-E171 — Beat the trivial $x^{1/4}$ gap between sums of two squares
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 

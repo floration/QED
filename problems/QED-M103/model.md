@@ -1,4 +1,4 @@
-# QED-M103 — Order of magnitude of ex(n, C_8)
+# QED-M103 — Order of magnitude of $\mathrm{ex}(n, C_8)$
 
 You are an AI model helping someone attack this open problem. Read all of this before working.
 
