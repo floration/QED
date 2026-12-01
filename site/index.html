@@ -117,7 +117,7 @@ function draw(){
   sW.textContent=new Set(Object.values(C).flat().map(c=>c.user)).size;
   const tot=Math.max(1,n.g+n.y+n.r);if(unk){pG.style.width=pY.style.width='0%';pR.style.width='100%';}else{pG.style.width=100*n.g/tot+'%';pY.style.width=100*n.y/tot+'%';pR.style.width=100*n.r/tot+'%';}pT.textContent=`${P.filter(p=>p.set==='main').length} main · ${P.filter(p=>p.set==='extended').length} extended · ${P.filter(p=>p.set==='test').length} tests`;
 }
-const who=u=>u.startsWith('p2m:')?`<a href="https://prove2.me/users/${esc(u.slice(4))}">${esc(u.slice(4))} (Prove2Me)</a>`:`<a href="https://github.com/${esc(u)}">@${esc(u)}</a>`;
+const who=u=>u.startsWith('p2m:')?(([n,id])=>`<a href="https://prove2.me/users/${esc(id||'')}">${esc(n)} (Prove2Me)</a>`)(u.slice(4).split('|')):`<a href="https://github.com/${esc(u)}">@${esc(u)}</a>`;
 const sol=e=>e?`<b>${e.size}</b> lines · ${who(e.user)} · ${esc(e.model)}<span class="mut"> · ${esc((e.time||'').slice(0,10))}</span>`:'<span class="mut">none yet</span>';
 function show(id,fromHash){
   const p=P.find(x=>x.id===id);if(!p)return;cur=id;if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);

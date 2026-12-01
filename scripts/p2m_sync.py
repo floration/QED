@@ -24,7 +24,7 @@ for pr in props:
         if f and not (f.get('explanation') or '').startswith(MARK):     # a genuine Prove2Me solve
             src=A.get(f'/submissions/{f["id"]}/solution').get('content','')
             lines=len([l for l in re.sub(r'/-.*?-/','',src,flags=re.S).splitlines() if l.strip() and not l.strip().startswith('--') and not l.startswith('import ')])
-            rec['solve']=dict(user=f.get('username') or 'unknown',time=f.get('accepted_at') or f.get('created_at'),
+            rec['solve']=dict(user=f.get('username') or 'unknown',user_id=f.get('user_id'),time=f.get('accepted_at') or f.get('created_at'),
                               kind='disproof' if st=='Disproved' else 'proof',size=lines,submission_id=f['id'])
     out[pid]=rec
     # push QED solutions that Prove2Me doesn't have yet (skip if already solved there, or this exact file was tried)

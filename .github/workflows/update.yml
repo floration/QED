@@ -3,7 +3,7 @@ on:
   push: { branches: [main] }
   issues: { types: [opened, reopened, closed, labeled] }
   issue_comment: { types: [created] }
-  schedule: [ { cron: "17 * * * *" } ]   # hourly: Prove2Me sync + claim expiry sweep
+  schedule: [ { cron: "7,27,47 * * * *" } ]   # Prove2Me sync + claim expiry sweep (GitHub skips many scheduled runs, so ask often)
   workflow_dispatch:
 permissions: { contents: read, actions: read, issues: write, pages: write, id-token: write }
 concurrency: { group: update, cancel-in-progress: false }
