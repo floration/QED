@@ -17,7 +17,7 @@ try: P2M=json.load(open('data/p2m.json'))
 except Exception: P2M={}
 for pid,v in P2M.items():
     if v.get('solve'):
-        x=v['solve']; S.setdefault(pid,[]).append(dict(user='p2m:'+x['user'],model='Prove2Me',kind=x['kind'],size=x['size'],time=x['time'],url=v['url']))
+        x=v['solve']; S.setdefault(pid,[]).append(dict(user='p2m:'+x['user']+('|'+x['user_id'] if x.get('user_id') else ''),model='Prove2Me',kind=x['kind'],size=x['size'],time=x['time'],url=v['url']))
 out={}
 for pid,L in S.items():
     first=min(L,key=lambda x:x['time']); small=min(L,key=lambda x:(x['size'],x['time']))
