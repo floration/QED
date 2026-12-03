@@ -1,0 +1,721 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{205077}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Three-colourability of random 5-regular graphs},pdfauthor={Ilia Kondakov}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[2]{\href{https://github.com/somethingnew179/qed-e060/blob/9c80f91356747bc8f662ade872c90c2603a5cc93/#1}{\texttt{#2}}}
+\newcommand{\lean}[2]{\code{Solutions/QEDE060/#1.lean}{#2}}
+
+\title[Three-colourability of random 5-regular graphs]{Three-colourability of random 5-regular graphs}
+\author{Ilia Kondakov}
+\date{3 December 2026}
+\subjclass[2020]{05C15, 05C80, 60C05}
+\keywords{Random regular graphs, graph colouring, small-subgraph conditioning, certified computation, Lean}
+
+\begin{document}
+\begin{abstract}
+Let \(G_n\) be uniformly distributed on the labelled simple
+5-regular graphs on \(n\) vertices. We prove that \(G_n\) admits a
+proper 3-colouring with probability tending to one as \(n\) tends
+to infinity through even integers. D\'iaz, Kaporis, Kemkes, Kirousis,
+P\'erez and Wormald reduced the problem to a unique global maximum
+of a four-dimensional overlap objective. We prove the maximum by
+combining a quantitative local estimate with a finite cover of a
+fundamental simplex. The certificate uses exact integer arithmetic
+and is checked in Lean 4. A single closed Lean theorem connects the
+certificate to the probabilistic statement.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\begin{theorem}\label{thm:main}
+For even \(n\ge 6\), let \(G_n\) be chosen uniformly from the simple
+5-regular graphs on \(\{1,\ldots,n\}\). Then
+\[
+  \lim_{\substack{n\to\infty\\n\ {\rm even}}}
+       \Pp(G_n\text{ is 3-colourable})=1.
+\]
+\end{theorem}
+
+Shi and Wormald \cite{SW} proved that the chromatic number of this
+model belongs to \(\{3,4\}\) with probability tending to one. D\'iaz
+et al.\ \cite{DKKKPW} introduced a second-moment argument for balanced
+locally rainbow colourings. Their Theorem~1.1 deduces asymptotic
+3-colourability from Hypothesis~1.1, the unique global maximum of an
+overlap objective. Their analysis identifies the uniform overlap
+as the candidate and gives numerical evidence for the global
+comparison. Kemkes, P\'erez-Gim\'enez and Wormald \cite{KPW} also
+recorded the maximum hypothesis as the remaining step for degree~5.
+
+The proof of Theorem~\ref{thm:main} is given in
+Section~\ref{sec:conclude}. Sections~\ref{sec:objective}--\ref{sec:cover}
+identify and verify the exact maximum hypothesis. Section~\ref{sec:prob}
+describes the independently formalized probabilistic argument and
+gives its small-subgraph conditioning step. Section~\ref{sec:replay}
+specifies the certificate and the commands for a source replay.
+
+\section{Pairings and the overlap objective}\label{sec:objective}
+
+Give each vertex five labelled half-edges and match all \(5n\)
+half-edges uniformly in pairs. A simple 5-regular graph has exactly
+\((5!)^n\) preimages, by assigning its five incident edges to the
+five slots independently at each vertex. Hence conditional on
+simplicity the graph is uniform. At order \(N=6m\), let \(Y\) count
+proper colourings with each colour class of size \(N/3\), in which
+each vertex has a neighbour in each of the other two classes.
+
+For two such colourings, a vertex has a colour pair
+\(p\in\{1,2,3\}^2\). Write \(p\sim q\) if \(p,q\) differ in both
+coordinates. The four neighbours of \(p\) form a \(2\times2\) array.
+A spectrum \(s\) records the numbers of incident slots ending in
+those four classes. The set \(S\) of possible spectra consists of the
+nonnegative integer \(2\times2\) arrays of total~5 whose two row sums
+and two column sums are positive. There are \(36\) such spectra.
+Write \(s_{p,q}\) for the corresponding coordinate at \(p\) and
+\(w_s=5!/\prod_i s_i!\).
+
+Let \(h_{p,s}\) count vertices of colour pair \(p\) with spectrum \(s\)
+and \(M_{pq}=\sum_s h_{p,s}s_{p,q}\). Feasibility requires balanced
+colour margins and \(M_{pq}=M_{qp}\) on all compatible pairs.
+With \(T_N=(5N)!/(2^{5N/2}(5N/2)!)\), the exact contribution of a
+feasible histogram to \(T_N\E Y^2\) is
+\begin{equation}\label{eq:histogram}
+ \frac{N!}{\prod_{p,s}h_{p,s}!}
+ \prod_{p,s}w_s^{h_{p,s}}\prod_{\{p,q\}:p\sim q}M_{pq}!.
+\end{equation}
+The first factor assigns vertex types, the second distributes the
+slots of each vertex according to its spectrum and the third matches
+the two sets of slots for each compatible pair. Each paired
+configuration with an ordered pair of colourings determines these
+choices uniquely.
+
+Let \(d_{p,s}=h_{p,s}/N\), \(x_p=\sum_s d_{p,s}\) and
+\(e_{pq}=\sum_s d_{p,s}s_{p,q}\), and extend feasibility to real
+nonnegative arrays. The overlap \(x\) has every row and column
+sum equal to \(1/3\), and \(\sum_{q\sim p}e_{pq}=5x_p\).
+The logarithmic objective, with continuous values at zero, is
+\begin{equation}\label{eq:objective}
+ f(d)=\sum_{p,s}d_{p,s}\log\frac{w_s}{d_{p,s}}
+      +\frac12\sum_p\sum_{q\sim p}e_{pq}\log e_{pq}.
+\end{equation}
+Stirling's formula applied to \eqref{eq:histogram} gives \(N f(d)\)
+as the part of its logarithm of order \(N\) that depends on the
+histogram. The same expression is \(\log\widehat F(d)\) in
+\cite[Eq.~(7.6)]{DKKKPW}. Their four free overlap entries describe the
+same set of \(3\times3\) matrices \(x\) with prescribed margins, and
+their objective \(F(x)\) satisfies
+\(\log F(x)=\max_{d\text{ feasible over }x} f(d)\).
+
+Every overlap has a feasible lift: by the Birkhoff theorem, \(3x\)
+is a convex combination of permutation matrices. At a scaled
+permutation vertex, each occupied colour pair has two compatible
+occupied neighbours, in opposite positions of its local table.
+Put mass \(1/6\) on each of the two spectra assigning counts
+\((2,3)\) and \((3,2)\) to those positions. The reciprocal masses
+are \(5/6\) on the three occupied edges and zero elsewhere.
+Mixing the six lifts handles general \(x\). The feasible arrays
+over \(x\) are compact and \(f\) is continuous, so the maximum exists.
+The uniform candidate \(d^*_{p,s}=w_s/8100\) gives
+\(x^*_p=1/9\) and \(e^*_{pq}=5/36\) for \(p\sim q\), because
+\(\sum_s w_s=900\) and \(\sum_s w_s s_i=1125\) for each coordinate.
+Its value is
+\begin{equation}\label{eq:peakvalue}
+ f_* = f(d^*)=\log 900+\tfrac52\log(5/4)-\tfrac32\log 9 .
+\end{equation}
+
+\section{A bound on each strict simplex}\label{sec:envelope}
+
+\subsection{The local partition polynomial}
+
+For \(u\in(0,\infty)^4\), define
+\[
+ \Phi(u)=\sum_{s\in S}w_s u^s,\qquad
+ N_i(u)=\sum_s s_i w_s u^s,\qquad
+ N_{ij}(u)=\sum_s s_i s_j w_s u^s .
+\]
+Let \(\mu_i=N_i/\Phi\), let \(C\) be the covariance of \(s\) under
+the probability weights \(w_su^s/\Phi(u)\), and let
+\(B=\operatorname{diag}(\mu)-\mu\mu^{\mathsf T}/5\).
+The polynomial matrix \(M=5\Phi^2(2B-C)\) has entries
+\begin{equation}\label{eq:poly}
+ M_{ij}=10\,{\bf1}_{i=j}\,\Phi N_i-5\Phi N_{ij}+3N_iN_j .
+\end{equation}
+Its first three leading principal minors, in order, have
+154, 949 and 2766 positive coefficients and no negative
+coefficients. The finite identity is checked by expanding
+\eqref{eq:poly} as integer coefficient maps, multiplying by
+convolving exponent vectors, and expanding each determinant
+as a signed sum over the permutations of its columns. Thus each
+minor is positive at \(u>0\). Since \(M{\bf1}=0\), Sylvester's
+criterion on the first three coordinates proves that \(2B-C\)
+is positive definite on \(T=\{z:\sum_i z_i=0\}\).
+The exact coefficient test and the concavity proof are in
+\lean{ConcavityCertificate}{ConcavityCertificate.lean} and
+\lean{FactorConcavity}{FactorConcavity.lean}.
+
+\begin{lemma}\label{lem:tangent}
+For any \(u>0\) and probability distribution \(r\) on \(S\), write
+\(v_i=\sum_s r_s s_i\). Then
+\begin{equation}\label{eq:gibbsbound}
+ \sum_s r_s\log\frac{w_s}{r_s}+\frac12\sum_i v_i\log v_i
+ \le \log\Phi(u)+\sum_i v_i b_i,\qquad
+ b_i=\tfrac12\log\mu_i-\log u_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(Q(z)=\Phi(\sqrt{z})^{2/5}\) for \(z>0\).
+For a direction \(\xi\), put \(a_i=\xi_i/z_i\).
+The second directional derivative of \(Q\), divided by \(Q\),
+is \(a^{\mathsf T}(C-2B)a/10\). This follows by differentiating
+\(\log\Phi(e^t)\), whose gradient and Hessian are the mean and
+covariance, and using \(t_i=\tfrac12\log z_i\). Therefore \(Q\)
+is concave. Its tangent at \(u^2\), using \(\sum_i\mu_i=5\),
+gives
+\[
+ \Phi(y)\le\Phi(u)
+       \left(\sum_i \frac{\mu_i}{5}\frac{y_i^2}{u_i^2}\right)^{5/2}
+       \qquad(y>0).
+\]
+The Gibbs inequality at \(y\) says that
+\(\sum_s r_s\log(w_s/r_s)\le\log\Phi(y)-\sum_i v_i\log y_i\).
+Take \(y_i=u_i\sqrt{(v_i+\epsilon)/\mu_i}\) and let
+\(\epsilon\downarrow0\). Since \(\sum_i v_i=5\), the tangent
+factor tends to one, and terms with \(v_i=0\) vanish. This proves
+\eqref{eq:gibbsbound}.
+\end{proof}
+
+\subsection{Vertex tests}
+
+Choose a positive reference \(u_p\) at each colour pair, with
+\(\Phi_p=\Phi(u_p)\) and directed slopes \(b_{pq}\) as in
+\eqref{eq:gibbsbound}. Suppose potentials \(\theta_p\) satisfy
+\begin{equation}\label{eq:edges}
+ b_{pq}+b_{qp}\le\theta_p+\theta_q
+ \qquad(\{p,q\}\text{ compatible}).
+\end{equation}
+Apply \eqref{eq:gibbsbound} to \(d_{p,\cdot}/x_p\) for \(x_p>0\)
+and multiply by \(x_p\). Scaling the vertex entropy contributes
+\(-x_p\log x_p\), and scaling the directed edge entropy contributes
+\((5/2)x_p\log x_p\). The row terms at \(x_p=0\) vanish. Summation
+of the result and the reciprocity of \(e\) give
+\begin{equation}\label{eq:envelope}
+ f(d)\le U(x):=
+ \sum_p x_p(\log\Phi_p+5\theta_p)+\tfrac32\sum_p x_p\log x_p .
+\end{equation}
+Indeed, \(\sum_{p}\sum_{q\sim p}e_{pq}b_{pq}\) is at most
+\(\sum_p 5x_p\theta_p\) by \eqref{eq:edges}. The function \(U\)
+is convex, including at the boundary, so \(U<f_*\) at every
+vertex of a simplex implies \(f(d)<f_*\) for every feasible array
+over that simplex. The formal inequalities are in
+\lean{FactorTangent}{FactorTangent.lean} and
+\lean{VertexCertificate}{VertexCertificate.lean}.
+
+\section{The neighbourhood of uniform overlap}\label{sec:local}
+
+D\'iaz et al.\ \cite[Theorem~7.1]{DKKKPW} establish local maximality.
+The cover requires an explicit neighbourhood, including all
+feasible edge masses above it. For the edge vector indexed by the
+18 unordered compatible pairs, write
+\(\rho(e)^2=\sum_{\{p,q\}}(e_{pq}-5/36)^2\).
+
+\begin{lemma}\label{lem:local}
+If \(\max_p|x_p-1/9|\le 10^{-7}\), then \(f(d)\le f_*\) for
+every feasible \(d\) over \(x\), with equality only at \(d^*\).
+\end{lemma}
+\begin{proof}
+First restrict to \(\rho(e)\le 10^{-5}\). At a row \(p\),
+let \(r^*_s=w_s/900\), let \(C_0\) be its covariance, and put
+\(\delta_i=e_{pi}/x_p-5/4\). The mean-zero parameter
+\(\eta=C_0^+\delta\) is obtained by inverting \(C_0\) on the
+zero-sum space. Directly from the finite spectrum law,
+\[
+ C_0=\frac1{720}
+ \begin{pmatrix}
+ 559&-229&-229&-101\\
+ -229&559&-101&-229\\
+ -229&-101&559&-229\\
+ -101&-229&-229&559
+ \end{pmatrix}.
+\]
+The row scores \(t_s=(s-\tfrac54{\bf1})\cdot\eta\) have mean
+zero under \(r^*\) and variance \(q=\delta^{\mathsf T}C_0^+\delta\).
+In the edge ball, \(|\delta_i|\le1/2500\) and
+\(|t_s|\le1/200\). The first bound follows by writing
+\(\delta_i=(e_{pi}-5/36-(5/4)(x_p-1/9))/x_p\). For the second,
+the inverse on the zero-sum subspace gives
+\(\max_i|\eta_i|\le 1/1250\). Since \(\sum_i\eta_i=0\) and
+\(\sum_i s_i=5\), this gives \(|t_s|\le 5/1250<1/200\).
+See \lean{LocalSpectrumLaw}{LocalSpectrumLaw.lean}.
+
+Gibbs' inequality at the reference \(e^\eta\) bounds the row
+entropy above by \(\log 900+\log\E_{r^*}e^t-q\).
+The inequality \(e^t\le1+t+\frac12 e^{1/200}t^2\) gives the upper
+bound \(\log 900-(99/199)q\).
+For a lower bound take the affine law \(r_s=r_s^*(1+t_s)\).
+It is positive and has the prescribed mean because \(C_0\eta=\delta\).
+Taylor's formula for \((1+t)\log(1+t)\), whose second derivative
+is \(1/(1+t)\), gives entropy at least
+\(\log 900-(100/199)q\). Adding the row edge entropy
+\(\frac12\sum_i v_i\log v_i\) at \(v_i=5/4+\delta_i\) adds
+quadratic correction bounded between
+\(\|\delta\|^2/[4(5/4+1/2500)]\) and
+\(\|\delta\|^2/[4(5/4-1/2500)]\). Its linear term sums to zero.
+
+Here are the rational comparisons needed to sum these bounds.
+Write \(u=e-e^*\), \(g_p=\frac15\sum_{q\sim p}u_{pq}\) and
+\(z_{pq}=u_{pq}-5g_p/4\). Then \(g_p=x_p-1/9\) and
+\(\delta=z_p/x_p\). The reference quadratic is
+\[
+ H(u)=9\sum_p\left(z_p^{\mathsf T}C_0^+z_p-\tfrac25\|z_p\|^2\right)
+       -\tfrac{27}2\sum_p g_p^2 .
+\]
+The checked rational quadratic-form certificate gives
+\(H(u)\ge(9/20)\|u\|^2\) when the margins of \(g\) vanish, and
+\(H(u)\le(684/55)\|u\|^2\) for every \(u\).
+For the lower bound,
+\(H(u)-(9/20)\|u\|^2+\sum_a \ell_a(u)^2\) is a nonnegative
+rational weighted sum of squares. Here \(\ell_a\) ranges over
+the six row and column sums of \(5g\). The identity is
+verified entry by entry using the factorization in
+\lean{UniformHessianData}{UniformHessianData.lean}.
+For the upper bound, each positive row quadratic is at most
+\((38/55)\|z_p\|^2\), and \(\sum_p\|z_p\|^2\le2\|u\|^2\).
+See \lean{UniformHessian}{UniformHessian.lean}.
+Use \(|1/x_p-9|\le1/1000\) and
+\(0\le z_p^{\mathsf T}C_0^+z_p\le(12/11)\|z_p\|^2\).
+The row corrections after scaling by \(x_p\) differ from their
+common reference by at most \((13/500)\|z_p\|^2\) in the
+direction required for the upper and lower bounds. The overlap
+entropy \(\frac32\sum_p x_p\log x_p\) has linear term zero and
+differs in quadratic remainder from \((27/4)\sum_p g_p^2\)
+by at most \((3/4000)\sum_p g_p^2\).
+Since \(\sum_p\|z_p\|^2\le2\|u\|^2\) and
+\(\sum_p g_p^2\le(8/25)\|u\|^2\), the total upper correction is
+at most \(-H(u)/2 + E\|u\|^2\) and the affine lower correction
+is at least \(-H(u)/2-E\|u\|^2\), where
+\(E=13/250+(3/4000)(8/25)\).
+In particular, \(f(d)\le f_*-\rho(e)^2/8\) in the ball, and
+the affine law gives \(f(d)\ge f_*-7\rho(e)^2\) there.
+These comparisons are proved in
+\lean{LocalPeakQuantitative}{LocalPeakQuantitative.lean}.
+
+To pass beyond the ball, define
+\(e^0_{pq}=5/36+g_p+g_q\). The zero margins imply
+\(\sum_{q\sim p}g_q=g_p\), so \(e^0\) has degrees \(5x_p\).
+Moreover \(\rho(e^0)^2=5\sum_p g_p^2\le45\cdot10^{-14}\).
+The preceding affine construction at \(e^0\) gives an array \(d^0\)
+whose value is strictly higher than \(f_*-\frac18\,10^{-10}\).
+The segment from \(e^0\) to any \(e\) outside the ball crosses
+the sphere. At the crossing, fix the row references \(e^\eta\)
+used in the Gibbs upper bound. In each row, let \(v_i\) be the
+mean at the crossing and fix \(a_i=v_i e^{-2\eta_i}>0\).
+For a varying row mean \(v'\) and \(\epsilon>0\),
+\[
+  \log\Phi\!\left(\sqrt{(v'+\epsilon{\bf1})/a}\right)
+       +\tfrac12\sum_i v'_i\log a_i
+\]
+is a concave upper bound on the row entropy plus row edge entropy.
+Concavity follows from the concavity of \(Q\) and the increasing
+concavity of the logarithm. The upper bound follows from Gibbs,
+since \(\frac12\sum_i v'_i\log[v'_i/(v'_i+\epsilon)]\le0\).
+At the crossing, the limit as \(\epsilon\downarrow0\) is exactly
+the Gibbs upper bound above. For sufficiently small positive
+\(\epsilon\), the sum of these bounds, scaled by the fixed row
+masses and with overlap entropy added, is still strictly below
+\(f(d^0)\) at the crossing. It is concave along the segment and
+majorizes the objective at both endpoints. Thus \(f(d)<f(d^0)\).
+Finally, if \(e=e^*\) then \(x=x^*\), and equality in relative
+entropy at each uniform row forces \(d=d^*\).
+The segment and equality arguments are formalized in
+\lean{LocalOverlapMaximum}{LocalOverlapMaximum.lean} and
+\lean{UniformSpectralUniqueness}{UniformSpectralUniqueness.lean}.
+\end{proof}
+
+\section{The finite cover and the global maximum}\label{sec:cover}
+
+\subsection{The initial simplex}
+
+In the Birkhoff representation, the sum of the three scaled
+even permutation matrices equals the sum of the three scaled
+odd ones. Subtract the smallest even weight from each even
+weight and add it to each odd weight. This preserves the overlap
+and puts a zero in the even triple. The colour relabellings on
+the rows and columns, together with transpose, permute the two
+triples independently. For a proof, write the evens as \(r^i\)
+and the odds as \(r^i s\), where \(r=(123)\) and \(s=(12)\).
+Multiplication by \(r\) on the left and right induces shifts
+\((1,1)\) and \((1,-1)\) on the two triples. These generate
+independent shifts. Inversion reverses the even indices and fixes
+the odd ones. Conjugation by \(s\) reverses both, so independent
+reversals are also available. The objective and feasibility
+are preserved by these relabellings.
+
+We can therefore take the two weight triples to be
+\((0,a,b)\) and \((c,d,e)\) with \(0\le a\le b\) and
+\(0\le c\le d\le e\). The weight vector is the convex combination
+with coefficients
+\[
+ 2a,\quad b-a,\quad 3c,\quad 2(d-c),\quad e-d
+\]
+of the five distributions uniform, respectively, on the last
+two evens, the last even, all odds, the last two odds and the
+last odd. Their images under the overlap map are the five vertices
+of the initial simplex. Explicitly, with \(P_0,\ldots,P_5\) the
+scaled permutation matrices in lexicographic one-line order,
+the vertices are
+\[
+ (P_3+P_4)/2,\quad P_4,\quad (P_1+P_2+P_5)/3,\quad
+ (P_2+P_5)/2,\quad P_5.
+\]
+Hence every overlap is equivalent to one in this simplex. See
+\lean{OverlapSimplex}{OverlapSimplex.lean} and
+\lean{OverlapSymmetry}{OverlapSymmetry.lean}.
+
+\subsection{Arithmetic of the certificate}
+
+Each internal node bisects a specified edge at its exact midpoint.
+If the barycentric weights at the endpoints are \(a,b\), a point
+with \(a\ge b\) is expressed using the first endpoint with
+weight \(a-b\) and the midpoint with weight \(2b\). The case
+\(b\ge a\) gives the other child. Thus the closed children cover
+the parent, including its boundary. All vertex coordinates
+are stored over a common integer denominator.
+
+At a local leaf, each vertex satisfies
+\(\max_p|x_p-1/9|\le 10^{-7}\). This condition is convex, so
+Lemma~\ref{lem:local} applies throughout that leaf. At a strict
+leaf the witnesses are nine positive integer vectors \(u_p\)
+and nine integers \(W_p\). To describe the test, let \(A=10^{34}\)
+and write \(L(t),U(t)\) for integer lower and upper bounds on
+\(A\log t\). Put
+\[
+ X_{pq}=U(N_i(u_p))-2L(u_{p,i}),\qquad i=i(p,q).
+\]
+For each compatible edge the verifier checks
+\(X_{pq}+X_{qp}\le W_p+W_q\). This implies \eqref{eq:edges} with
+\(\theta_p=(W_p/A-\log\Phi_p)/2\).
+Put \(A_p=5W_p-3L(\Phi_p)\), so \(A_p/(2A)\) bounds
+\(\log\Phi_p+5\theta_p\) from above. At a vertex \(x_p=n_p/D\)
+the integer comparison is
+\begin{multline}\label{eq:integer}
+ \sum_{p:n_p>0}\bigl[n_p A_p+3n_p U(n_p/D)\bigr]\\
+ {}<D\,[2L(900)+5L(5)-5U(4)-3U(9)].
+\end{multline}
+Dividing by \(2AD>0\) proves the strict vertex bound. The exact
+tests are in \lean{TangentGrid}{TangentGrid.lean} and
+\lean{VertexCertificate}{VertexCertificate.lean}.
+
+For completeness, write a positive integer \(t=2^k r\) with
+\(1\le r<2\), and set \(z=(r-1)/(r+1)\), so \(0\le z<1/3\).
+The case of \(\log 2\) uses \(z=1/3\). Use
+\[
+ \log\frac{1+z}{1-z}
+   =2\sum_{j=0}^{47}\frac{z^{2j+1}}{2j+1}+R,\qquad
+ 0\le R\le \frac{2(1/3)^{97}}{97(1-1/9)}<10^{-45}.
+\]
+With \(T=10^{45}\), set \(p_0=\lfloor Tz\rfloor\),
+\(q=\lfloor p_0^2/T\rfloor\) and
+\(p_{j+1}=\lfloor p_jq/T\rfloor\). The error in \(q\)
+is at most two scaled units, since \(z\le1/3\).
+If the error in \(p_j\) is at most two, the next is at most
+\(1+2/9+2/3<2\). Thus each divided term misses by at most
+three units. The integer \(2\sum_{j=0}^{47}\lfloor p_j/(2j+1)\rfloor\)
+and this integer plus \(289\) bracket the scaled logarithm.
+Add \(k\) times the corresponding enclosure for \(\log 2\)
+and round outward to scale \(A\). Subtract enclosures for
+numerator and denominator to handle rationals in \eqref{eq:integer}.
+This calculation, including the tail and rounding, is checked in
+\lean{FixedPointLog}{FixedPointLog.lean}.
+
+\begin{proposition}\label{prop:global}
+The array \(d^*\) is the unique maximizer of \eqref{eq:objective}
+on all feasible arrays. In particular \(F(x)\) has its unique
+maximum at \(x=x^*\).
+\end{proposition}
+\begin{proof}
+The supplied finite tree has \(47{,}658\) splits, \(47{,}245\)
+strict leaves and \(414\) local leaves. The certificate replay of
+Section~\ref{sec:replay} proves that every leaf passes its test and
+every split passes its exact child checks. The strict test and
+\eqref{eq:envelope} give \(f(d)<f_*\) over the strict leaves.
+Lemma~\ref{lem:local} gives the claimed inequality and equality
+case over the local leaves. Induct on the tree using the union
+property at each split, then apply colour symmetry. The array
+\(d^*\) is feasible and attains \(f_*\). For each \(x\ne x^*\)
+the maximum over its compact fibre is attained at a different
+array, so it is strictly less than \(f_*\).
+\end{proof}
+
+\section{Proof of the graph-colouring theorem}\label{sec:conclude}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The constraints and objective in Section~\ref{sec:objective}
+identify exactly the function in Hypothesis~1.1 of
+\cite{DKKKPW}. Proposition~\ref{prop:global} establishes that
+hypothesis. Their Theorem~1.1 then gives chromatic number \(3\)
+with probability tending to one in the labelled simple model
+along all even orders. In particular the probability of admitting
+a 3-colouring tends to one.
+\end{proof}
+
+The Lean development also derives Theorem~\ref{thm:main} from
+the checked cover using the counting and conditioning argument
+below. In particular, the cited theorem supplies the probabilistic
+implication in the printed proof, while the formal theorem derives
+that implication within Lean.
+
+\section{The formalized probabilistic argument}\label{sec:prob}
+
+\subsection{First and second moments}
+
+Fix one balanced colouring. The polynomial \(P(z)=(1+z)^5-1-z^5\)
+counts the choices of slots whose mates lie in the next class in
+cyclic order. Each class must have \(5N/6\) forward slots. If
+\(C_N=[z^{5N/6}]P(z)^{N/3}\), the exact and asymptotic first moments
+are
+\begin{equation}\label{eq:first}
+ \E Y=\frac{N!}{((N/3)!)^3}\frac{C_N^3((5N/6)!)^3}{T_N}
+   \sim \frac{135\sqrt5}{11\pi\sqrt{11}\,N}
+                 \left(\frac{25}{24}\right)^{N/2}.
+\end{equation}
+The coefficients of \(P(z)/30\) give a span-one distribution on
+\(\{1,2,3,4\}\) with mean \(5/2\) and variance \(11/12\).
+Fourier inversion yields
+\(C_N\sim30^{N/3}\,6/\sqrt{22\pi N}\), by the Gaussian
+approximation at zero and the strict characteristic-function gap
+on compact subintervals away from zero in \((-\pi,\pi]\).
+Substituting in the exact count and applying Stirling gives
+\eqref{eq:first}.
+See the \lean{BalancedFirstMoment}{exact count}
+and the \lean{FirstMomentAsymptotic}{first-moment asymptotic}.
+
+In the sum of \eqref{eq:histogram}, compactness and
+Proposition~\ref{prop:global} give an exponential gap outside
+every fixed neighbourhood of \(d^*\). Near \(d^*\), the \(324\)
+histogram entries are described by \(301\) free integral
+coordinates. The constraints used for the chart are five
+independent colour margins, seventeen directed edge balances and
+one total upper-endpoint mass constraint. The last replaces
+the remaining edge balance and removes the parity obstruction
+in the pivot block. The pivot block and its integer inverse
+are checked in \lean{SpectralLattice}{SpectralLattice.lean}.
+
+In these coordinates the negative Hessian \(H_{\rm sp}\) at \(d^*\)
+is positive definite and has determinant
+\(2^{175}3^{1078}5^{310}7^{12}11^{14}13\cdot17\cdot79^4\).
+The Stirling amplitude at the peak is \(2^{90}3^{558}5^{171}\).
+The Gaussian lattice sum has normalized constant
+\[
+ \frac{2^{90}3^{558}5^{171}}{(2\pi)^2\sqrt{\det H_{\rm sp}}}.
+\]
+The determinant computation uses a Schur complement of a
+41-dimensional integer matrix of spectrum moments. The checked
+form and determinant are in
+\lean{ActualSpectralHessian}{ActualSpectralHessian.lean}.
+The library checks the
+\lean{SecondMomentLaplace}{lattice Laplace limit} and
+\lean{SecondMomentConstants}{the moment ratio} from \eqref{eq:first}.
+The result is
+\begin{equation}\label{eq:second}
+ \frac{\E Y^2}{(\E Y)^2}\longrightarrow
+ R=\exp\left(\sum_{k\ge1}\lambda_k\delta_k^2\right),
+ \qquad
+ \lambda_k=\frac{4^k}{2k},\quad
+ \delta_k=(1/15)^k+2(-1/5)^k+2(-1/3)^k.
+\end{equation}
+These constants agree with the cycle correction and saddle-point
+calculation in \cite[Sections~3--5]{DKKKPW}.
+
+\subsection{Cycle counts and conditioning}
+
+Let \(X_k\) count cycles of length \(k\) in the pairing, including
+loops for \(k=1\) and unordered pairs of parallel edges for \(k=2\).
+Simplicity is \(X_1=X_2=0\). Under the ordinary law, the joint cell
+probabilities for any finite list of \(X_k\)'s tend to independent
+Poisson probabilities with means \(\lambda_k\). Under the law
+weighted by \(Y/\E Y\), the means are \(\lambda_k(1+\delta_k)\).
+The factorial moments in both laws are obtained by counting
+disjoint prescribed cycles. In the ordinary law the number of
+single-cycle placements is \((N)_k20^k/(2k)\), and a prescribed
+set of \(k\) disjoint pairs occurs with probability
+\(\prod_{i=1}^{k}(5N-(2i-1))^{-1}\).
+In the weighted count, the tilted transfer matrix is indexed
+by ordered pairs of distinct colours, with entry from \((a,b)\)
+to \((b,c)\) equal to \(7/30\) if \(a=c\) and \(8/30\) if \(a\ne c\).
+The eigenvalues are \(1/2,1/30,-1/10,-1/10,-1/6,-1/6\), yielding
+the rate \(8^k\operatorname{tr}(M^k)/(2k)\) with \(M\) this
+matrix. Intersecting families of distinct cycles have a component
+with more prescribed edges than vertices and contribute \(o(1)\).
+The ordinary and weighted mixed factorial moments and the
+resulting cell limits are formalized in
+\lean{OrdinaryCycleCells}{OrdinaryCycleCells.lean} and
+\lean{TiltedCycleCells}{TiltedCycleCells.lean}.
+
+Here is the conditioning implication. Let \(W=Y/\E Y\) and, for
+a fixed cutoff \(K\ge2\), let \(p_K,q_K\) denote the two limiting
+product Poisson laws. For a cell \(c=(c_1,\ldots,c_K)\), define
+\[
+ L_K(c)=\frac{q_K(c)}{p_K(c)}
+        =\prod_{k=1}^K e^{-\lambda_k\delta_k}(1+\delta_k)^{c_k},
+ \qquad 0^0=1 .
+\]
+The first moment of \(W\) in a cell tends to \(q_K(c)\).
+For a finite set \(B\) of cells, expansion of the square and
+\eqref{eq:second} give
+\[
+ \lim_{N\to\infty}\E\bigl(W-L_K(X){\bf1}_{X\in B}\bigr)^2
+       =R-\sum_{c\in B}p_K(c)L_K(c)^2 .
+\]
+The sum over all cells is
+\(\exp(\sum_{k\le K}\lambda_k\delta_k^2)\).
+On simple cells \(L_K>0\). The sum of \(p_K/L_K\) over
+these cells equals
+\[
+ \exp\left(-\lambda_1-\lambda_2+\lambda_1\delta_1+\lambda_2\delta_2
+             +\sum_{k=3}^K
+                  \frac{\lambda_k\delta_k^2}{1+\delta_k}\right).
+\]
+It is bounded uniformly in \(K\), since \(1+\delta_k\ge1/2\)
+for \(k\ge3\) and the series in \eqref{eq:second} converges.
+Thus simple cells with \(L_K<\epsilon\) have \(p_K\)-mass
+at most a constant times \(\epsilon\). On a cell in \(B\)
+with \(L_K\ge\epsilon\), the event \(W=0\) contributes at least
+\(\epsilon^2\) to the squared error. The remaining cells have
+limiting mass \(p_K(B^{\mathsf c})\). Choose \(\epsilon\) small,
+then \(K\) large so that the full second-moment sum is close
+to \(R\), then finite \(B\) so that both its omitted \(p_K\)-mass
+and its omitted second-moment mass are small. This proves
+\(\Pp(Y=0,\ X_1=X_2=0)\to0\).
+Since \(\lambda_1=2\), \(\lambda_2=4\), the probability of
+simplicity tends to \(e^{-6}\), proving the claim at order \(6m\).
+
+\subsection{The two other even orders}
+
+The marked argument of \cite[Section~6]{DKKKPW} also appears in
+the formal proof. Fix \(j\) and prescribe an unordered pair of
+distinct colours on each of \(j\) sampled edges. In a balanced
+proper colouring, regularity forces the three edge types to
+occur equally often. Sampling with replacement therefore
+multiplies \(\E Y\) by \(3^{-j}\). For two colourings, the
+second-moment weights concentrate at \(d^*\). There each
+prescribed pair of types in the two colourings occurs with
+frequency \(1/9\), yielding a factor \(9^{-j}\) in \(\E Y^2\).
+The prescribed cycles use only a bounded number of slots in
+the factorial-moment computation. The disjoint leading terms
+give the same cycle rates after normalization. The same
+conditioning proof works for the marked count. Passing from
+sampling with replacement to ordered oriented vertex-disjoint
+marks follows by counting collisions at fixed degree and fixed
+\(j\). The transfer, moments and conditioning are checked in
+\lean{OrientedMarkedConfigurations}{OrientedMarkedConfigurations.lean}
+and \lean{MarkedSurgeryLimits}{MarkedSurgeryLimits.lean}.
+
+At \(N+2\), use four marks in two groups of two. In each group
+delete the two marked edges and join their four old endpoints
+to one new vertex, and then join the new vertices to each other.
+Using mark types \(\{1,2\}\) in the first group and \(\{1,3\}\)
+in the second permits colours 3 and 2, respectively, on the
+new vertices. For \(N+4\), use eight marks and perform two
+insertions. With the new central pairs and slots fixed, removal
+and insertion are inverse maps on the good configurations.
+At bounded degree the exceptions have probability \(O(N^{-1})\):
+active new slots paired to each other, repeated old endpoints,
+or an old edge duplicating an edge restored on removal. These
+follow by counting, respectively, \(O(1)\), \(O(N)\) and
+\(O(N^2)\) ways to prescribe one, two or three matching pairs.
+To remove the central-pair condition, average over the distinct
+ordered oriented prescriptions. In every simple pairing, all
+but an \(O(N^{-1})\) fraction of the ordered oriented edge
+choices meet the vertex-disjointness condition, uniformly over
+the pairing. This average transfers the centered failure
+bound to the uniform pairing. The bijections, exception bounds
+and unconditioning are checked in
+\lean{ResidueTwo}{ResidueTwo.lean},
+\lean{ResidueFour}{ResidueFour.lean} and
+\lean{CenteredConfigurationLimits}{CenteredConfigurationLimits.lean}.
+The three residue classes exhaust the even orders.
+
+\section{Certificate and reproducibility}\label{sec:replay}
+
+The \href{https://github.com/somethingnew179/qed-e060}{public repository}
+contains the integer witnesses in the
+\code{research/qed-e060/GLOBAL_COVER.jsonl.gz}{certificate archive}.
+The SHA-256 digest of the compressed file is
+\begin{center}
+ \small\texttt{bfe22f155dcc59e90dded2a911ecc7f4b3da897055a52e9e40080b3613a328b0}.
+\end{center}
+Under Lean 4.33.1 with the Mathlib revision pinned in that
+repository and Python 3.11 or later, run from the project root
+\begin{verbatim}
+lake exe cache get
+./verify.sh
+\end{verbatim}
+The generator reads the archive and emits Lean source for 1915
+resumable parts. Lean proves the acceptance of the small subtrees
+by kernel reduction. The join theorem checks that the two child
+grids are precisely the bisection of the parent grid. Repeated
+joins give the acceptance statement for the starting simplex.
+\[
+ \texttt{checkOverlapCover tree initialOverlapGrid = true}
+\]
+The mathematical
+soundness of acceptance is proved in \lean{CoverCheck}{CoverCheck.lean},
+and joins are proved in \lean{KernelCoverGlue}{KernelCoverGlue.lean}.
+The witness search can use floating-point arithmetic. The replay
+uses the recorded integers, and its conclusion depends on the
+Lean acceptance theorems.
+
+The final module
+\code{research/qed-e060/VerifiedClaim.lean}{VerifiedClaim.lean}
+applies \lean{Proof}{claim\_of\_checked\_cover}
+to the acceptance theorem and proves
+\texttt{OpenProblems.QEDE060.claim}. Its type is the proposition
+from the \href{https://github.com/floration/QED/blob/fa93227365b865d0c86685d7ed1ee67aef8b55be/problems/QED-E060/Statement.lean}{original QED-E060 statement}.
+The final axiom report lists \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+A fresh replay takes several hours. The
+\code{docs/verification.md}{verification guide} gives the
+checkpoint format, a small subtree test and the expected outputs.
+
+\smallskip
+\noindent\textbf{Generative AI disclosure.}
+OpenAI Codex generated the proof development, the verification
+code and the manuscript text for this project.
+
+\begin{thebibliography}{DKKKPW}
+
+\bibitem[DKKKPW]{DKKKPW}
+J.~D\'iaz, A.~C. Kaporis, G.~D. Kemkes, L.~M. Kirousis,
+X.~P\'erez, and N.~Wormald,
+\emph{On the chromatic number of a random 5-regular graph},
+J. Graph Theory \textbf{61} (2009), no.~3, 157--191.
+\href{https://doi.org/10.1002/jgt.20369}{doi:10.1002/jgt.20369}.
+\href{https://users.monash.edu.au/~nwormald/papers/3col.pdf}{Author manuscript}.
+
+\bibitem[KPW]{KPW}
+G.~Kemkes, X.~P\'erez-Gim\'enez, and N.~Wormald,
+\emph{On the chromatic number of random \(d\)-regular graphs},
+Adv. Math. \textbf{223} (2010), no.~1, 300--328.
+\href{https://doi.org/10.1016/j.aim.2009.08.006}{doi:10.1016/j.aim.2009.08.006}.
+
+\bibitem[SW]{SW}
+L.~Shi and N.~Wormald,
+\emph{Colouring random regular graphs},
+Combin. Probab. Comput. \textbf{16} (2007), no.~3, 459--494.
+\href{https://doi.org/10.1017/S0963548306007954}{doi:10.1017/S0963548306007954}.
+
+\end{thebibliography}
+\end{document}
