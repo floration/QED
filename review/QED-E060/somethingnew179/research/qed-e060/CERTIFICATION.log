@@ -1,0 +1,54 @@
+Python 3.12.10
+NumPy 2.5.2
+Minor 1: 154 positive coefficients and no negative coefficients
+Minor 2: 949 positive coefficients and no negative coefficients
+Minor 3: 2766 positive coefficients and no negative coefficients
+Uniform negative Hessian is strictly greater than 2/5 times the identity on the tangent space
+1989 visited, 989 strict, 0 local, depth 28
+3967 visited, 1967 strict, 0 local, depth 62
+5986 visited, 2974 strict, 12 local, depth 93
+7987 visited, 3963 strict, 24 local, depth 93
+9956 visited, 4932 strict, 24 local, depth 93
+11990 visited, 5939 strict, 51 local, depth 93
+13972 visited, 6921 strict, 51 local, depth 93
+15964 visited, 7884 strict, 80 local, depth 94
+17992 visited, 8912 strict, 80 local, depth 94
+19960 visited, 9880 strict, 80 local, depth 94
+21978 visited, 10869 strict, 109 local, depth 94
+23973 visited, 11864 strict, 109 local, depth 94
+25971 visited, 12832 strict, 139 local, depth 94
+27984 visited, 13845 strict, 139 local, depth 94
+29959 visited, 14820 strict, 139 local, depth 94
+31981 visited, 15807 strict, 174 local, depth 94
+33990 visited, 16816 strict, 174 local, depth 94
+35973 visited, 17799 strict, 174 local, depth 94
+37962 visited, 18788 strict, 174 local, depth 94
+39965 visited, 19750 strict, 215 local, depth 94
+41985 visited, 20770 strict, 215 local, depth 94
+43985 visited, 21770 strict, 215 local, depth 94
+45961 visited, 22746 strict, 215 local, depth 94
+47978 visited, 23731 strict, 247 local, depth 94
+49975 visited, 24728 strict, 247 local, depth 94
+51967 visited, 25689 strict, 278 local, depth 94
+53976 visited, 26698 strict, 278 local, depth 94
+55966 visited, 27665 strict, 301 local, depth 94
+57992 visited, 28691 strict, 301 local, depth 94
+59956 visited, 29655 strict, 301 local, depth 94
+61995 visited, 30670 strict, 325 local, depth 94
+63974 visited, 31649 strict, 325 local, depth 94
+65959 visited, 32613 strict, 346 local, depth 94
+67984 visited, 33638 strict, 346 local, depth 94
+69985 visited, 34639 strict, 346 local, depth 94
+71963 visited, 35617 strict, 346 local, depth 94
+73970 visited, 36613 strict, 357 local, depth 95
+75976 visited, 37619 strict, 357 local, depth 95
+77981 visited, 38608 strict, 373 local, depth 95
+79989 visited, 39616 strict, 373 local, depth 95
+81968 visited, 40595 strict, 373 local, depth 95
+83966 visited, 41567 strict, 399 local, depth 95
+85995 visited, 42596 strict, 399 local, depth 95
+87961 visited, 43562 strict, 399 local, depth 95
+89981 visited, 44567 strict, 414 local, depth 95
+91990 visited, 45576 strict, 414 local, depth 95
+93997 visited, 46583 strict, 414 local, depth 95
+Certified 95317 cells, 47245 strict leaves, 414 local leaves, depth 95
