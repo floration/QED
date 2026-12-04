@@ -13,7 +13,7 @@ for pr in props:
     if not pr.get('mission_id'): continue                  # not launched yet
     det=A.get(f'/mission-proposals/{pr["id"]}')
     gids=det.get('goal_item_ids') or [det.get('main_item_id')]   # Prove2Me >=0.14 uses goal_item_ids
-    goal=next((it for it in det.get('items',[]) if it.get('id') in gids and it.get('kind')=='theorem'),None)
+    goal=next((it for it in det.get('items',[]) if it.get('id') in gids),None)
     tid=goal and goal.get('theorem_id')
     if not tid: continue
     st=A.get(f'/theorems/{tid}').get('status')
