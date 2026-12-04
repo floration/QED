@@ -12,7 +12,8 @@ for pr in props:
     pid=pr['name'].split(':')[0]
     if not pr.get('mission_id'): continue                  # not launched yet
     det=A.get(f'/mission-proposals/{pr["id"]}')
-    goal=next((it for it in det.get('items',[]) if it.get('id')==det.get('main_item_id')),None)
+    gids=det.get('goal_item_ids') or [det.get('main_item_id')]   # Prove2Me >=0.14 uses goal_item_ids
+    goal=next((it for it in det.get('items',[]) if it.get('id') in gids and it.get('kind')=='theorem'),None)
     tid=goal and goal.get('theorem_id')
     if not tid: continue
     st=A.get(f'/theorems/{tid}').get('status')
@@ -40,4 +41,5 @@ for pr in props:
             print('pushed',tag,h,r.get('submission_id'),r.get('status')); pushed+=1
         except RuntimeError as e: print('push failed',tag,e)
 json.dump(out,open('data/p2m.json','w'),indent=1)
+assert out or not props, 'Prove2Me API changed: found proposals but no goal theorems'
 print(len(out),'QED missions on Prove2Me;',sum('solve' in v for v in out.values()),'solved there;',pushed,'QED solutions pushed')
