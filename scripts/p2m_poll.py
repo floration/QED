@@ -13,7 +13,8 @@ for pr in A.proposals():
         try: A.post('/collections/floration-s-qed-benchmark/missions',{'mission_id':det['mission_id']}); print('added to collection',m.group(1))
         except RuntimeError as e:
             if '409' not in str(e): print('collection add failed',m.group(1),e)
-    goal=next((it for it in det.get('items',[]) if it.get('id')==det.get('main_item_id')),None)
+    gids=det.get('goal_item_ids') or [det.get('main_item_id')]   # Prove2Me >=0.14 uses goal_item_ids
+    goal=next((it for it in det.get('items',[]) if it.get('id') in gids and it.get('kind')=='theorem'),None)
     tid=goal and goal.get('theorem_id')
     if not tid: continue                                   # not yet launched
     th=A.get(f'/theorems/{tid}'); st=th.get('status')
