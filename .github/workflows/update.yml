@@ -14,9 +14,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+      - name: Start from the last published Prove2Me data
+        # so a failed sync (expired key, API change, outage) never drops Prove2Me solves from the site
+        run: curl -sfL "https://floration.github.io/QED/data/p2m.json" -o data/p2m.json || echo "no previous p2m.json"
       - name: Sync with Prove2Me (pull their solves, push ours)
         if: ${{ env.P2M_API_KEY != '' }}
-        run: python3 scripts/p2m_sync.py || echo "::warning::Prove2Me sync failed"
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if ! python3 scripts/p2m_sync.py > sync.log 2>&1; then
+            cat sync.log; echo "::warning::Prove2Me sync failed; keeping the last published Prove2Me data"
+            if grep -q "Invalid or expired API key" sync.log; then
+              t="Prove2Me API key expired"
+              gh issue list --state open --search "$t in:title" --json number --jq '.[0].number' | grep -q . || \
+                gh issue create --title "$t" --body "The Prove2Me sync can't log in: the agent API key has expired (they last 30 days). Get a new key on prove2.me and update the repository secret P2M_API_KEY (Settings → Secrets and variables → Actions). Until then the site keeps showing the last synced Prove2Me solves."
+            fi
+          else cat sync.log; fi
       - run: python3 scripts/update.py
       - run: python3 scripts/claims.py
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
