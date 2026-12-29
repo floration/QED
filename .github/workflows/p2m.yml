@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
     inputs:
       upload: { description: "Upload: main, extended, all, or comma-separated ids (empty = poll only)", default: "" }
-  schedule: [ { cron: "7 * * * *" } ]
 permissions: { contents: read, issues: write }
 concurrency: { group: prove2me, cancel-in-progress: false }
 jobs:
